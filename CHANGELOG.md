@@ -20,10 +20,15 @@ The rules for this file:
 
 ### Authors
 - RubenChM
+- aminkvh
 
 ### Changed
 - Removed deprecated `util.which` function
 - Update CoC (Issue #66)
+
+### Fixed
+- Replaced `pkg_resources`, which was removed in setuptools 81, with
+  `importlib.resources` to locate data files
 
 ## [0.5.0] -- 2024-11-22
 
