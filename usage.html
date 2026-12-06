@@ -146,6 +146,16 @@ then you will need to specify a path to your <code class="docutils literal notra
 </div>
 <p>For example, if you installed HOLE from the original source, the executable
 may be in your home directory, e.g. a path such as <code class="docutils literal notranslate"><span class="pre">~/hole2/exe/hole</span></code>.</p>
+<p>On <strong>Windows</strong> there is no <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> package, so you need to compile
+<a class="reference external" href="http://www.holeprogram.org">HOLE</a> yourself (see the <a class="reference external" href="https://github.com/osmart/hole2/blob/master/INSTALL.md">HOLE installation instructions</a>). The executables
+are then called <code class="docutils literal notranslate"><span class="pre">hole.exe</span></code>, <code class="docutils literal notranslate"><span class="pre">sph_process.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">sos_triangle.exe</span></code>.
+Either add their directory to your <code class="docutils literal notranslate"><span class="pre">PATH</span></code> or specify the full path as a
+raw string:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">profiles</span> <span class="o">=</span> <span class="n">hole</span><span class="p">(</span><span class="n">PDB_HOLE</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="sa">r</span><span class="s1">'C:\hole2\exe\hole.exe'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="xref py py-class docutils literal notranslate"><span class="pre">HoleAnalysis</span></code> finds <code class="docutils literal notranslate"><span class="pre">sph_process.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">sos_triangle.exe</span></code>
+automatically if they are in the same directory as <code class="docutils literal notranslate"><span class="pre">hole.exe</span></code>.</p>
 <p>Throughout the rest of this documentation, we will assume that your executable
 is in your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, and will not specify a different path.</p>
 </section>

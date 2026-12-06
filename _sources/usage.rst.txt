@@ -27,6 +27,17 @@ then you will need to specify a path to your ``hole`` executable like so::
 For example, if you installed HOLE from the original source, the executable
 may be in your home directory, e.g. a path such as ``~/hole2/exe/hole``.
 
+On **Windows** there is no ``conda-forge`` package, so you need to compile
+HOLE_ yourself (see the `HOLE installation instructions`_). The executables
+are then called ``hole.exe``, ``sph_process.exe`` and ``sos_triangle.exe``.
+Either add their directory to your ``PATH`` or specify the full path as a
+raw string::
+
+    profiles = hole(PDB_HOLE, executable=r'C:\hole2\exe\hole.exe')
+
+:class:`HoleAnalysis` finds ``sph_process.exe`` and ``sos_triangle.exe``
+automatically if they are in the same directory as ``hole.exe``.
+
 Throughout the rest of this documentation, we will assume that your executable
 is in your ``PATH``, and will not specify a different path.
 
@@ -251,6 +262,8 @@ You can now animate your molecule together with the surface and render it.
 
 .. _HOLE: http://www.holeprogram.org
 .. _VMD: https://www.ks.uiuc.edu/Research/vmd/
+.. _`HOLE installation instructions`:
+   https://github.com/osmart/hole2/blob/master/INSTALL.md
 
 
 .. rubric:: References
