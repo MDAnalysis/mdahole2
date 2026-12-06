@@ -65,3 +65,6 @@ The rules for this file:
 
 **2025**
 - Rubén Chaves <@RubenChM>
+
+**2026**
+- Amin Akbari <@aminkvh>
