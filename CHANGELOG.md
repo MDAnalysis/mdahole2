@@ -20,10 +20,17 @@ The rules for this file:
 
 ### Authors
 - RubenChM
+- aminkvh
 
 ### Changed
 - Removed deprecated `util.which` function
 - Update CoC (Issue #66)
+
+### Fixed
+- Long file names are copied instead of symlinked when symlinks
+  cannot be created, e.g. on Windows without admin rights or
+  Developer Mode; the copies are deleted with the other temporary
+  files (Issue #27)
 
 ## [0.5.0] -- 2024-11-22
 
