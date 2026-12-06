@@ -31,6 +31,8 @@ The rules for this file:
   cannot be created, e.g. on Windows without admin rights or
   Developer Mode; the copies are deleted with the other temporary
   files (Issue #27)
+- Replaced `pkg_resources`, which was removed in setuptools 81, with
+  `importlib.resources` to locate data files
 
 ## [0.5.0] -- 2024-11-22
 
