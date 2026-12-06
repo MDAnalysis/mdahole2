@@ -25,16 +25,16 @@ import errno
 import shutil
 import tempfile
 import textwrap
+import time
 import logging
 import itertools
 import warnings
 
 import numpy as np
-import matplotlib
-import matplotlib.pyplot as plt
 from collections import OrderedDict
 
 from MDAnalysis.analysis.base import AnalysisBase
+from MDAnalysis.analysis.results import ResultsGroup
 from MDAnalysis.lib import util
 from .utils import (check_and_fix_long_filename, write_simplerad2,
                     set_up_hole_input, run_hole, collect_hole,
@@ -300,6 +300,13 @@ class HoleAnalysis(AnalysisBase):
             h2.run()
             h2.create_vmd_surface()
 
+    Each frame is analysed independently, so the analysis can be run in
+    parallel over frames with the ``'multiprocessing'`` or ``'dask'``
+    backends of :meth:`MDAnalysis.analysis.base.AnalysisBase.run`::
+
+        h2 = hole2.HoleAnalysis(u, executable='~/hole2/exe/hole')
+        h2.run(backend='multiprocessing', n_workers=4)
+
     Parameters
     ----------
     universe : Universe or AtomGroup
@@ -451,6 +458,14 @@ class HoleAnalysis(AnalysisBase):
 
     _guess_cpoint = False
 
+    # each frame is written to its own PDB file and analysed by a
+    # separate HOLE process, so frames can be split between workers
+    _analysis_algorithm_is_parallelizable = True
+
+    @classmethod
+    def get_supported_backends(cls):
+        return ('serial', 'multiprocessing', 'dask')
+
     def __init__(self, universe,
                  select='protein',
                  verbose=False,
@@ -548,7 +563,9 @@ class HoleAnalysis(AnalysisBase):
         self._input_header = self.hole_header.format(hole_filenames)
 
     def run(self, start=None, stop=None, step=None, verbose=None,
-            random_seed=None):
+            random_seed=None, *, frames=None, n_workers=None, n_parts=None,
+            backend=None, unsupported_backend=False,
+            progressbar_kwargs=None):
         """Perform the calculation.
 
         Parameters
@@ -571,10 +588,45 @@ class HoleAnalysis(AnalysisBase):
             :program:`hole` will use the time of the day.
             For reproducible runs (e.g., for testing) set ``random_seed``
             to an integer.
+            With a parallel ``backend``, a seed based on the time of day is
+            set here instead, because :program:`hole` gets its seed through
+            a temporary file in the working directory that the workers
+            would otherwise share.
+
+        frames : array_like, optional
+            array of integers or booleans to slice trajectory; ``frames``
+            can only be used *instead* of ``start``, ``stop``, and ``step``
+
+        n_workers : int, optional
+            number of workers to run the analysis with; only used with a
+            parallel ``backend``
+
+        n_parts : int, optional
+            number of parts to split the frames into; defaults to
+            ``n_workers``
+
+        backend : str, optional
+            ``'serial'`` (the default), ``'multiprocessing'`` or ``'dask'``
+            (requires the :mod:`dask` package)
+
+        unsupported_backend : bool, optional
+            allow a custom backend object that is not one of the supported
+            backends
+
+        progressbar_kwargs : dict, optional
+            keywords for :class:`MDAnalysis.lib.log.ProgressBar`
         """
+        if random_seed is None and backend not in (None, 'serial'):
+            # on Linux and macOS, hole seeds itself by running
+            # `date +%d%H%M%S > sr_gseed_tempfile` in the working directory;
+            # hole processes running at the same time break each other's file
+            random_seed = int(time.strftime('%d%H%M%S'))
         self.random_seed = random_seed
-        return super(HoleAnalysis, self).run(start=start, stop=stop,
-                                             step=step, verbose=verbose)
+        return super(HoleAnalysis, self).run(
+            start=start, stop=stop, step=step, frames=frames,
+            verbose=verbose, n_workers=n_workers, n_parts=n_parts,
+            backend=backend, unsupported_backend=unsupported_backend,
+            progressbar_kwargs=progressbar_kwargs)
 
     @property
     def sphpdbs(self):
@@ -685,6 +737,36 @@ class HoleAnalysis(AnalysisBase):
         except KeyError:
             msg = 'No profile found in HOLE output. Output level: {}'
             logger.info(msg.format(self.output_level))
+
+    def _get_aggregator(self):
+        return ResultsGroup(lookup={
+            'sphpdbs': ResultsGroup.ndarray_hstack,
+            'outfiles': ResultsGroup.ndarray_hstack,
+            'profiles': self._merge_profiles})
+
+    @staticmethod
+    def _merge_profiles(profiles):
+        """Merge the per-worker profile dictionaries, keeping frame order."""
+        merged = {}
+        for p in profiles:
+            merged.update(p)
+        return merged
+
+    def _conclude(self):
+        """Register the files written by parallel workers for deletion.
+
+        :meth:`_single_frame` adds its files to :attr:`tmp_files`, but a
+        parallel worker does so on its own copy of the analysis, which is
+        discarded at the end of the run.
+        """
+        for outfile, sphpdb in zip(self.results.outfiles,
+                                   self.results.sphpdbs):
+            for f in (outfile, sphpdb):
+                if f not in self.tmp_files:
+                    self.tmp_files.append(f)
+            old = sphpdb + '.old'
+            if os.path.exists(old) and old not in self.tmp_files:
+                self.tmp_files.append(old)
 
     def create_vmd_surface(self, filename='hole.vmd', dot_density=15,
                            no_water_color='red', one_water_color='green',
@@ -847,6 +929,7 @@ class HoleAnalysis(AnalysisBase):
             frames = util.asiterable(frames)
 
         if color is None:
+            import matplotlib
             colormap = matplotlib.colormaps.get_cmap(cmap)
             norm = matplotlib.colors.Normalize(vmin=min(frames),
                                                vmax=max(frames))
@@ -906,6 +989,7 @@ class HoleAnalysis(AnalysisBase):
         if not self.results.get("profiles"):
             raise ValueError('No profiles available. Try calling run()')
 
+        import matplotlib.pyplot as plt
         if ax is None:
             fig, ax = plt.subplots()
 
@@ -969,6 +1053,7 @@ class HoleAnalysis(AnalysisBase):
         if not self.results.get("profiles"):
             raise ValueError('No profiles available. Try calling run()')
 
+        import matplotlib.pyplot as plt
         from mpl_toolkits.mplot3d import Axes3D
 
         if ax is None:
@@ -1103,6 +1188,7 @@ class HoleAnalysis(AnalysisBase):
         op_profiles = self.over_order_parameters(order_parameters,
                                                  frames=frames)
 
+        import matplotlib.pyplot as plt
         if ax is None:
             fig, ax = plt.subplots()
 
@@ -1292,6 +1378,7 @@ class HoleAnalysis(AnalysisBase):
         mean = np.array(list(map(np.mean, binned)))
         midpoints = 0.5 * (bins[1:] + bins[:-1])
 
+        import matplotlib.pyplot as plt
         fig, ax = plt.subplots()
         if n_std:
             std = np.array(list(map(np.std, binned)))
@@ -1357,6 +1444,7 @@ class HoleAnalysis(AnalysisBase):
         op_profiles = self.over_order_parameters(order_parameters,
                                                  frames=frames)
 
+        import matplotlib.pyplot as plt
         from mpl_toolkits.mplot3d import Axes3D
 
         if ax is None:

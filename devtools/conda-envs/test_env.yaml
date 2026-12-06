@@ -12,3 +12,4 @@ dependencies:
   - codecov
   - hole2
   - duecredit
+  - dask

@@ -22,9 +22,22 @@ The rules for this file:
 - RubenChM
 - aminkvh
 
+### Added
+- `HoleAnalysis` can be run in parallel over frames with the
+  `multiprocessing` and `dask` backends (Issue #60)
+- `HoleAnalysis.run()` accepts the `frames`, `n_workers`, `n_parts`,
+  `backend`, `unsupported_backend` and `progressbar_kwargs` keywords of
+  `AnalysisBase.run()`
+- Parallel runs without `random_seed` pass a time-of-day seed to HOLE,
+  because HOLE on Linux and macOS seeds itself through a temporary file in
+  the working directory that parallel HOLE processes would share
+
 ### Changed
 - Removed deprecated `util.which` function
 - Update CoC (Issue #66)
+- MDAnalysis >= 2.8.0 is now required
+- matplotlib is only imported when plotting, which makes importing
+  mdahole2 (and starting parallel workers) faster
 
 ### Fixed
 - Replaced `pkg_resources`, which was removed in setuptools 81, with
