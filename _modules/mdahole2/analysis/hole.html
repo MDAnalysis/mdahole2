@@ -30,8 +30,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/js/versions.js"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -162,10 +162,10 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">hole</span><span class="p">(</span><span class="n">pdbfile</span><span class="p">,</span>
          <span class="n">infile_text</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
          <span class="n">infile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-         <span class="n">outfile</span><span class="o">=</span><span class="s1">&#39;hole.out&#39;</span><span class="p">,</span>
-         <span class="n">sphpdb_file</span><span class="o">=</span><span class="s1">&#39;hole.sph&#39;</span><span class="p">,</span>
+         <span class="n">outfile</span><span class="o">=</span><span class="s1">'hole.out'</span><span class="p">,</span>
+         <span class="n">sphpdb_file</span><span class="o">=</span><span class="s1">'hole.sph'</span><span class="p">,</span>
          <span class="n">vdwradii_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-         <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;hole&#39;</span><span class="p">,</span>
+         <span class="n">executable</span><span class="o">=</span><span class="s1">'hole'</span><span class="p">,</span>
          <span class="n">tmpdir</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">curdir</span><span class="p">,</span>
          <span class="n">sample</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
          <span class="n">end_radius</span><span class="o">=</span><span class="mf">22.0</span><span class="p">,</span>
@@ -178,7 +178,7 @@
          <span class="n">dcd_iniskip</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
          <span class="n">dcd_step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
          <span class="n">keep_files</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Run :program:`hole` on a single frame or a DCD trajectory.</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Run :program:`hole` on a single frame or a DCD trajectory.</span>
 
 <span class="sd">    :program:`hole` is part of the HOLE_ suite of programs. It is used to</span>
 <span class="sd">    analyze channels and cavities in proteins, especially ion channels.</span>
@@ -190,7 +190,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    pdbfile : str</span>
-<span class="sd">        The `filename` is used as input for HOLE in the &quot;COORD&quot; card of the</span>
+<span class="sd">        The `filename` is used as input for HOLE in the "COORD" card of the</span>
 <span class="sd">        input file.  It specifies the name of a PDB coordinate file to be</span>
 <span class="sd">        used. This must be in Brookhaven protein databank format or</span>
 <span class="sd">        something closely approximating this. Both ATOM and HETATM records</span>
@@ -202,7 +202,7 @@
 <span class="sd">        File to write the HOLE input text for later inspection. If set to</span>
 <span class="sd">        ``None``, the input text is not written out.</span>
 <span class="sd">    outfile : str, optional</span>
-<span class="sd">        file name of the file collecting HOLE&#39;s output (which can be</span>
+<span class="sd">        file name of the file collecting HOLE's output (which can be</span>
 <span class="sd">        parsed using :meth:`collect_hole(outfile)`.</span>
 <span class="sd">    sphpdb_file : str, optional</span>
 <span class="sd">        path to the HOLE sph file, a PDB-like file containing the</span>
@@ -211,7 +211,7 @@
 <span class="sd">        are the sphere radii. All centres are assigned the atom name QSS and</span>
 <span class="sd">        residue name SPH and the residue number is set to the storage</span>
 <span class="sd">        number of the centre. In VMD, sph</span>
-<span class="sd">        objects are best displayed as &quot;Points&quot;. Displaying .sph objects</span>
+<span class="sd">        objects are best displayed as "Points". Displaying .sph objects</span>
 <span class="sd">        rather than rendered or dot surfaces can be useful to analyze the</span>
 <span class="sd">        distance of particular atoms from the sphere-centre line.</span>
 <span class="sd">        .sph files can be used to produce molecular graphical</span>
@@ -244,9 +244,9 @@
 <span class="sd">        program regards a result as indicating that the end of the pore</span>
 <span class="sd">        has been reached. This may need to be increased for large channels,</span>
 <span class="sd">        or reduced for small channels.</span>
-<span class="sd">    cpoint : array_like, &#39;center_of_geometry&#39; or None, optional</span>
+<span class="sd">    cpoint : array_like, 'center_of_geometry' or None, optional</span>
 <span class="sd">        coordinates of a point inside the pore, e.g. ``[12.3, 0.7,</span>
-<span class="sd">        18.55]``. If set to ``None`` (the default) then HOLE&#39;s own search</span>
+<span class="sd">        18.55]``. If set to ``None`` (the default) then HOLE's own search</span>
 <span class="sd">        algorithm is used.</span>
 <span class="sd">        ``cpoint`` specifies a point which lies within the channel. For</span>
 <span class="sd">        simple channels (e.g. gramicidin), results do not show great</span>
@@ -260,7 +260,7 @@
 <span class="sd">        If this card is not specified, then HOLE (from version 2.2)</span>
 <span class="sd">        attempts to guess where the channel will be. The procedure</span>
 <span class="sd">        assumes the channel is reasonably symmetric. The initial guess on</span>
-<span class="sd">        cpoint will be the centroid of all alpha carbon atoms (name &#39;CA&#39;</span>
+<span class="sd">        cpoint will be the centroid of all alpha carbon atoms (name 'CA'</span>
 <span class="sd">        in pdb file). This is then refined by a crude grid search up to 5</span>
 <span class="sd">        Å from the original position. This procedure works most of the</span>
 <span class="sd">        time but is far from infallible — results should be</span>
@@ -290,7 +290,7 @@
 <span class="sd">        Determines the output of output in the ``outfile``.</span>
 <span class="sd">        For automated processing, this must be &lt; 3.</span>
 <span class="sd">        0: Full text output,</span>
-<span class="sd">        1: All text output given except &quot;run in progress&quot; (i.e.,</span>
+<span class="sd">        1: All text output given except "run in progress" (i.e.,</span>
 <span class="sd">        detailed contemporary description of what HOLE is doing).</span>
 <span class="sd">        2: Ditto plus no graph type output - only leaving minimum</span>
 <span class="sd">        radius and conductance calculations.</span>
@@ -336,16 +336,16 @@
 <span class="sd">              ``hole`` on each of them.</span>
 
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">output_level</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;output_level (</span><span class="si">{}</span><span class="s1">) needs to be &lt; 3 in order to extract a HOLE profile!&#39;</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s1">'output_level (</span><span class="si">{}</span><span class="s1">) needs to be &lt; 3 in order to extract a HOLE profile!'</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">output_level</span><span class="p">))</span>
 
     <span class="c1"># get executable</span>
     <span class="n">exe</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">exe</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">errno</span><span class="o">.</span><span class="n">ENOENT</span><span class="p">,</span> <span class="n">exe_err</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">executable</span><span class="p">,</span>
-                                                   <span class="n">kw</span><span class="o">=</span><span class="s1">&#39;executable&#39;</span><span class="p">))</span>
+                                                   <span class="n">kw</span><span class="o">=</span><span class="s1">'executable'</span><span class="p">))</span>
 
     <span class="c1"># get temp files</span>
     <span class="n">tmp_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">outfile</span><span class="p">,</span> <span class="n">sphpdb_file</span><span class="p">]</span>
@@ -398,7 +398,7 @@
 <div class="viewcode-block" id="HoleAnalysis">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HoleAnalysis</span><span class="p">(</span><span class="n">AnalysisBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Run :program:`hole` on a trajectory.</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Run :program:`hole` on a trajectory.</span>
 
 <span class="sd">    :program:`hole` is part of the HOLE_ suite of programs. It is used to</span>
 <span class="sd">    analyze channels and cavities in proteins, especially ion channels.</span>
@@ -412,7 +412,7 @@
 <span class="sd">    context manager, the class will try to delete any temporary files created</span>
 <span class="sd">    by HOLE, e.g. sphpdb files and logfiles. ::</span>
 
-<span class="sd">        with hole2.HoleAnalysis(u, executable=&#39;~/hole2/exe/hole&#39;) as h2:</span>
+<span class="sd">        with hole2.HoleAnalysis(u, executable='~/hole2/exe/hole') as h2:</span>
 <span class="sd">            h2.run()</span>
 <span class="sd">            h2.create_vmd_surface()</span>
 
@@ -436,9 +436,9 @@
 <span class="sd">    tmpdir : str, optional</span>
 <span class="sd">        The temporary directory that files can be symlinked to, to shorten</span>
 <span class="sd">        the path name. HOLE can only read filenames up to a certain length.</span>
-<span class="sd">    cpoint : array_like, &#39;center_of_geometry&#39; or None, optional</span>
+<span class="sd">    cpoint : array_like, 'center_of_geometry' or None, optional</span>
 <span class="sd">        coordinates of a point inside the pore, e.g. ``[12.3, 0.7,</span>
-<span class="sd">        18.55]``. If set to ``None`` (the default) then HOLE&#39;s own search</span>
+<span class="sd">        18.55]``. If set to ``None`` (the default) then HOLE's own search</span>
 <span class="sd">        algorithm is used.</span>
 <span class="sd">        ``cpoint`` specifies a point which lies within the channel. For</span>
 <span class="sd">        simple channels (e.g. gramicidin), results do not show great</span>
@@ -452,7 +452,7 @@
 <span class="sd">        If this card is not specified, then HOLE (from version 2.2)</span>
 <span class="sd">        attempts to guess where the channel will be. The procedure</span>
 <span class="sd">        assumes the channel is reasonably symmetric. The initial guess on</span>
-<span class="sd">        cpoint will be the centroid of all alpha carbon atoms (name &#39;CA&#39;</span>
+<span class="sd">        cpoint will be the centroid of all alpha carbon atoms (name 'CA'</span>
 <span class="sd">        in pdb file). This is then refined by a crude grid search up to 5</span>
 <span class="sd">        Å from the original position. This procedure works most of the</span>
 <span class="sd">        time but is far from infallible — results should be</span>
@@ -485,7 +485,7 @@
 <span class="sd">        Determines the output of output in the ``outfile``.</span>
 <span class="sd">        For automated processing, this must be &lt; 3.</span>
 <span class="sd">        0: Full text output,</span>
-<span class="sd">        1: All text output given except &quot;run in progress&quot; (i.e.,</span>
+<span class="sd">        1: All text output given except "run in progress" (i.e.,</span>
 <span class="sd">        detailed contemporary description of what HOLE is doing).</span>
 <span class="sd">        2: Ditto plus no graph type output - only leaving minimum</span>
 <span class="sd">        radius and conductance calculations.</span>
@@ -536,26 +536,26 @@
 <span class="sd">            This will be removed in MDAnalysis 3.0.0. Please use</span>
 <span class="sd">            :attr:`results.profiles` instead.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.inp&#39;</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.out&#39;</span>
-    <span class="n">sphpdb_file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.sph&#39;</span>
+    <span class="n">input_file</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.inp'</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.out'</span>
+    <span class="n">sphpdb_file</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.sph'</span>
 
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.inp&#39;</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.out&#39;</span>
-    <span class="n">sphpdb_file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.sph&#39;</span>
+    <span class="n">input_file</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.inp'</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.out'</span>
+    <span class="n">sphpdb_file</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{prefix}</span><span class="s1">hole</span><span class="si">{i:03d}</span><span class="s1">.sph'</span>
 
-    <span class="n">hole_header</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">        ! Input file for Oliver Smart&#39;s HOLE program</span>
+    <span class="n">hole_header</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">        ! Input file for Oliver Smart's HOLE program</span>
 <span class="s2">        ! written by MDAnalysis.analysis.hole2.HoleAnalysis</span>
 <span class="s2">        ! for a Universe</span>
 <span class="s2">        ! u = mda.Universe(</span><span class="si">{}</span>
 <span class="s2">        !   )</span>
 <span class="s2">        ! Frame {{i}}</span>
-<span class="s2">        &quot;&quot;&quot;</span><span class="p">)</span>
+<span class="s2">        """</span><span class="p">)</span>
 
-    <span class="n">hole_body</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+    <span class="n">hole_body</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s2">"""</span>
 <span class="s2">        COORD  {{coordinates}}</span>
 <span class="s2">        RADIUS </span><span class="si">{radius}</span>
 <span class="s2">        SPHPDB {{sphpdb}}</span>
@@ -563,18 +563,18 @@
 <span class="s2">        ENDRAD </span><span class="si">{end_radius:f}</span>
 <span class="s2">        IGNORE </span><span class="si">{ignore}</span>
 <span class="s2">        SHORTO </span><span class="si">{output_level:d}</span>
-<span class="s2">        &quot;&quot;&quot;</span><span class="p">)</span>
+<span class="s2">        """</span><span class="p">)</span>
 
     <span class="n">_guess_cpoint</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">universe</span><span class="p">,</span>
-                 <span class="n">select</span><span class="o">=</span><span class="s1">&#39;protein&#39;</span><span class="p">,</span>
+                 <span class="n">select</span><span class="o">=</span><span class="s1">'protein'</span><span class="p">,</span>
                  <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                  <span class="n">ignore_residues</span><span class="o">=</span><span class="n">IGNORE_RESIDUES</span><span class="p">,</span>
                  <span class="n">vdwradii_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                 <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;hole&#39;</span><span class="p">,</span>
-                 <span class="n">sos_triangle</span><span class="o">=</span><span class="s1">&#39;sos_triangle&#39;</span><span class="p">,</span>
-                 <span class="n">sph_process</span><span class="o">=</span><span class="s1">&#39;sph_process&#39;</span><span class="p">,</span>
+                 <span class="n">executable</span><span class="o">=</span><span class="s1">'hole'</span><span class="p">,</span>
+                 <span class="n">sos_triangle</span><span class="o">=</span><span class="s1">'sos_triangle'</span><span class="p">,</span>
+                 <span class="n">sph_process</span><span class="o">=</span><span class="s1">'sph_process'</span><span class="p">,</span>
                  <span class="n">tmpdir</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">curdir</span><span class="p">,</span>
                  <span class="n">cpoint</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">cvect</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -586,18 +586,18 @@
         <span class="nb">super</span><span class="p">(</span><span class="n">HoleAnalysis</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">universe</span><span class="o">.</span><span class="n">universe</span><span class="o">.</span><span class="n">trajectory</span><span class="p">,</span>
                                            <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">output_level</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
-            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;output_level (</span><span class="si">{}</span><span class="s1">) needs to be &lt; 3 in order to extract a&#39;</span>
-                   <span class="s1">&#39; HOLE profile!&#39;</span><span class="p">)</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'output_level (</span><span class="si">{}</span><span class="s1">) needs to be &lt; 3 in order to extract a'</span>
+                   <span class="s1">' HOLE profile!'</span><span class="p">)</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">output_level</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="n">prefix</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">prefix</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+            <span class="n">prefix</span> <span class="o">=</span> <span class="s1">''</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cpoint</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">if</span> <span class="s1">&#39;geometry&#39;</span> <span class="ow">in</span> <span class="n">cpoint</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="k">if</span> <span class="s1">'geometry'</span> <span class="ow">in</span> <span class="n">cpoint</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_guess_cpoint</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">cpoint</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;</span><span class="si">{cpoint[0]:.10f}</span><span class="s1"> </span><span class="si">{cpoint[1]:.10f}</span><span class="s1">&#39;</span>
-                               <span class="s1">&#39; </span><span class="si">{cpoint[2]:.10f}</span><span class="s1">&#39;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cpoint</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'</span><span class="si">{cpoint[0]:.10f}</span><span class="s1"> </span><span class="si">{cpoint[1]:.10f}</span><span class="s1">'</span>
+                               <span class="s1">' </span><span class="si">{cpoint[2]:.10f}</span><span class="s1">'</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_guess_cpoint</span> <span class="o">=</span> <span class="kc">False</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">cpoint</span> <span class="o">=</span> <span class="n">cpoint</span>
@@ -618,7 +618,7 @@
         <span class="n">hole</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">executable</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">hole</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">errno</span><span class="o">.</span><span class="n">ENOENT</span><span class="p">,</span> <span class="n">exe_err</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">executable</span><span class="p">,</span>
-                                                       <span class="n">kw</span><span class="o">=</span><span class="s1">&#39;executable&#39;</span><span class="p">))</span>
+                                                       <span class="n">kw</span><span class="o">=</span><span class="s1">'executable'</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">base_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">hole</span><span class="p">)</span>
 
         <span class="n">sos_triangle_path</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">sos_triangle</span><span class="p">)</span>
@@ -627,19 +627,19 @@
             <span class="n">sos_triangle_path</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">sos_triangle_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">errno</span><span class="o">.</span><span class="n">ENOENT</span><span class="p">,</span> <span class="n">exe_err</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">sos_triangle</span><span class="p">,</span>
-                                                       <span class="n">kw</span><span class="o">=</span><span class="s1">&#39;sos_triangle&#39;</span><span class="p">))</span>
+                                                       <span class="n">kw</span><span class="o">=</span><span class="s1">'sos_triangle'</span><span class="p">))</span>
         <span class="n">sph_process_path</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">sph_process</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">sph_process_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_path</span><span class="p">,</span> <span class="n">sph_process</span><span class="p">)</span>
             <span class="n">sph_process_path</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">sph_process_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">errno</span><span class="o">.</span><span class="n">ENOENT</span><span class="p">,</span> <span class="n">exe_err</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">sph_process</span><span class="p">,</span>
-                                                       <span class="n">kw</span><span class="o">=</span><span class="s1">&#39;sph_process&#39;</span><span class="p">))</span>
+                                                       <span class="n">kw</span><span class="o">=</span><span class="s1">'sph_process'</span><span class="p">))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">exe</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;hole&#39;</span><span class="p">:</span> <span class="n">hole</span><span class="p">,</span>
-            <span class="s1">&#39;sos_triangle&#39;</span><span class="p">:</span> <span class="n">sos_triangle_path</span><span class="p">,</span>
-            <span class="s1">&#39;sph_process&#39;</span><span class="p">:</span> <span class="n">sph_process_path</span>
+            <span class="s1">'hole'</span><span class="p">:</span> <span class="n">hole</span><span class="p">,</span>
+            <span class="s1">'sos_triangle'</span><span class="p">:</span> <span class="n">sos_triangle_path</span><span class="p">,</span>
+            <span class="s1">'sph_process'</span><span class="p">:</span> <span class="n">sph_process_path</span>
         <span class="p">}</span>
 
         <span class="c1"># --- setting up temp files ----</span>
@@ -660,14 +660,14 @@
         <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
             <span class="n">filenames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">universe</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
         <span class="n">filenames</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">filenames</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
-        <span class="n">hole_filenames</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">!    &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">filenames</span><span class="p">)</span>
+        <span class="n">hole_filenames</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">!    '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">filenames</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_input_header</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hole_header</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">hole_filenames</span><span class="p">)</span>
 
 <div class="viewcode-block" id="HoleAnalysis.run">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
             <span class="n">random_seed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform the calculation.</span>
+<span class="w">        </span><span class="sd">"""Perform the calculation.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -689,7 +689,7 @@
 <span class="sd">            :program:`hole` will use the time of the day.</span>
 <span class="sd">            For reproducible runs (e.g., for testing) set ``random_seed``</span>
 <span class="sd">            to an integer.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">random_seed</span> <span class="o">=</span> <span class="n">random_seed</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">(</span><span class="n">HoleAnalysis</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">,</span>
                                              <span class="n">step</span><span class="o">=</span><span class="n">step</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
@@ -697,37 +697,37 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sphpdbs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">wmsg</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;The `sphpdbs` attribute was deprecated in &quot;</span>
-                <span class="s2">&quot;MDAnalysis 2.0.0 and will be removed in MDAnalysis 3.0.0. &quot;</span>
-                <span class="s2">&quot;Please use `results.sphpdbs` instead.&quot;</span><span class="p">)</span>
+        <span class="n">wmsg</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"The `sphpdbs` attribute was deprecated in "</span>
+                <span class="s2">"MDAnalysis 2.0.0 and will be removed in MDAnalysis 3.0.0. "</span>
+                <span class="s2">"Please use `results.sphpdbs` instead."</span><span class="p">)</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">wmsg</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sphpdbs</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">outfiles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">wmsg</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;The `outfiles` attribute was deprecated in &quot;</span>
-                <span class="s2">&quot;MDAnalysis 2.0.0 and will be removed in MDAnalysis 3.0.0. &quot;</span>
-                <span class="s2">&quot;Please use `results.outfiles` instead.&quot;</span><span class="p">)</span>
+        <span class="n">wmsg</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"The `outfiles` attribute was deprecated in "</span>
+                <span class="s2">"MDAnalysis 2.0.0 and will be removed in MDAnalysis 3.0.0. "</span>
+                <span class="s2">"Please use `results.outfiles` instead."</span><span class="p">)</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">wmsg</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">outfiles</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">profiles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">wmsg</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;The `profiles` attribute was deprecated in &quot;</span>
-                <span class="s2">&quot;MDAnalysis 2.0.0 and will be removed in MDAnalysis 3.0.0. &quot;</span>
-                <span class="s2">&quot;Please use `results.profiles` instead.&quot;</span><span class="p">)</span>
+        <span class="n">wmsg</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"The `profiles` attribute was deprecated in "</span>
+                <span class="s2">"MDAnalysis 2.0.0 and will be removed in MDAnalysis 3.0.0. "</span>
+                <span class="s2">"Please use `results.profiles` instead."</span><span class="p">)</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">wmsg</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">profiles</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set up containers and generate input file text.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Set up containers and generate input file text."""</span>
         <span class="c1"># set up containers</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sphpdbs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">outfiles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_frames</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">profiles</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="c1"># generate input file</span>
-        <span class="n">body</span> <span class="o">=</span> <span class="n">set_up_hole_input</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">set_up_hole_input</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span>
                                  <span class="n">infile_text</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">hole_body</span><span class="p">,</span>
                                  <span class="n">infile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                                  <span class="n">vdwradii_file</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">vdwradii_file</span><span class="p">,</span>
@@ -746,7 +746,7 @@
 <div class="viewcode-block" id="HoleAnalysis.guess_cpoint">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.guess_cpoint">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">guess_cpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Guess a point inside the pore.</span>
+<span class="w">        </span><span class="sd">"""Guess a point inside the pore.</span>
 
 <span class="sd">        This method simply uses the center of geometry of the selection as a</span>
 <span class="sd">        guess.</span>
@@ -755,12 +755,12 @@
 <span class="sd">        -------</span>
 <span class="sd">        float:</span>
 <span class="sd">            center of geometry of selected AtomGroup</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ag</span><span class="o">.</span><span class="n">center_of_geometry</span><span class="p">()</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_single_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run HOLE analysis and collect profiles.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Run HOLE analysis and collect profiles."""</span>
         <span class="c1"># set up files</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ts</span><span class="o">.</span><span class="n">frame</span>
         <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_frame_index</span>
@@ -773,28 +773,28 @@
         <span class="k">if</span> <span class="n">sphpdb</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sphpdb</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sphpdb</span> <span class="o">+</span> <span class="s1">&#39;.old&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sphpdb</span> <span class="o">+</span> <span class="s1">'.old'</span><span class="p">)</span>
 
         <span class="c1"># temp pdb</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;HOLE analysis frame </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
-        <span class="n">fd</span><span class="p">,</span> <span class="n">pdbfile</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.pdb&#39;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'HOLE analysis frame </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
+        <span class="n">fd</span><span class="p">,</span> <span class="n">pdbfile</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">'.pdb'</span><span class="p">)</span>
         <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fd</span><span class="p">)</span>  <span class="c1"># close immediately (Issue 129)</span>
 
         <span class="c1"># get infile text</span>
-        <span class="n">fmt_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="n">frame</span><span class="p">,</span> <span class="s1">&#39;coordinates&#39;</span><span class="p">:</span> <span class="n">pdbfile</span><span class="p">,</span> <span class="s1">&#39;sphpdb&#39;</span><span class="p">:</span> <span class="n">sphpdb</span><span class="p">}</span>
+        <span class="n">fmt_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'i'</span><span class="p">:</span> <span class="n">frame</span><span class="p">,</span> <span class="s1">'coordinates'</span><span class="p">:</span> <span class="n">pdbfile</span><span class="p">,</span> <span class="s1">'sphpdb'</span><span class="p">:</span> <span class="n">sphpdb</span><span class="p">}</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_guess_cpoint</span><span class="p">:</span>
-            <span class="n">fmt_kwargs</span><span class="p">[</span><span class="s1">&#39;cpoint&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">guess_cpoint</span><span class="p">()</span>
+            <span class="n">fmt_kwargs</span><span class="p">[</span><span class="s1">'cpoint'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">guess_cpoint</span><span class="p">()</span>
         <span class="n">infile_text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">infile_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">fmt_kwargs</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">write_input_files</span><span class="p">:</span>
             <span class="n">infile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_file</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">,</span> <span class="n">i</span><span class="o">=</span><span class="n">frame</span><span class="p">)</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">infile</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">infile</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">infile_text</span><span class="p">)</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ag</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">pdbfile</span><span class="p">)</span>
             <span class="n">run_hole</span><span class="p">(</span><span class="n">outfile</span><span class="o">=</span><span class="n">outfile</span><span class="p">,</span> <span class="n">infile_text</span><span class="o">=</span><span class="n">infile_text</span><span class="p">,</span>
-                     <span class="n">executable</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">&#39;hole&#39;</span><span class="p">])</span>
+                     <span class="n">executable</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">'hole'</span><span class="p">])</span>
         <span class="k">finally</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">pdbfile</span><span class="p">)</span>
@@ -805,15 +805,15 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">profiles</span><span class="p">[</span><span class="n">frame</span><span class="p">]</span> <span class="o">=</span> <span class="n">recarrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;No profile found in HOLE output. Output level: </span><span class="si">{}</span><span class="s1">&#39;</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s1">'No profile found in HOLE output. Output level: </span><span class="si">{}</span><span class="s1">'</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_level</span><span class="p">))</span>
 
 <div class="viewcode-block" id="HoleAnalysis.create_vmd_surface">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.create_vmd_surface">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">create_vmd_surface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s1">&#39;hole.vmd&#39;</span><span class="p">,</span> <span class="n">dot_density</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-                           <span class="n">no_water_color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">one_water_color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span>
-                           <span class="n">double_water_color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Process HOLE output to create a smooth pore surface suitable for VMD.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_vmd_surface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s1">'hole.vmd'</span><span class="p">,</span> <span class="n">dot_density</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+                           <span class="n">no_water_color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">one_water_color</span><span class="o">=</span><span class="s1">'green'</span><span class="p">,</span>
+                           <span class="n">double_water_color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Process HOLE output to create a smooth pore surface suitable for VMD.</span>
 
 <span class="sd">        Takes the ``sphpdb`` file for each frame and feeds it to `sph_process</span>
 <span class="sd">        &lt;http://www.holeprogram.org/doc/old/hole_d04.html#sph_process&gt;`_ and</span>
@@ -866,51 +866,51 @@
 <span class="sd">        str</span>
 <span class="sd">            ``filename`` with the pore surfaces.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sphpdbs&quot;</span><span class="p">,</span> <span class="p">[])):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No sphpdb files to read. Try calling run()&#39;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sphpdbs"</span><span class="p">,</span> <span class="p">[])):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No sphpdb files to read. Try calling run()'</span><span class="p">)</span>
 
         <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frames</span><span class="p">):</span>
             <span class="n">sphpdb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sphpdbs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
             <span class="n">tmp_tri</span> <span class="o">=</span> <span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">sphpdb</span><span class="o">=</span><span class="n">sphpdb</span><span class="p">,</span>
-                                         <span class="n">sph_process</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">&#39;sph_process&#39;</span><span class="p">],</span>
-                                         <span class="n">sos_triangle</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">&#39;sos_triangle&#39;</span><span class="p">],</span>
+                                         <span class="n">sph_process</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">'sph_process'</span><span class="p">],</span>
+                                         <span class="n">sos_triangle</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">'sos_triangle'</span><span class="p">],</span>
                                          <span class="n">dot_density</span><span class="o">=</span><span class="n">dot_density</span><span class="p">)</span>
 
             <span class="n">shapes</span> <span class="o">=</span> <span class="p">[[],</span> <span class="p">[],</span> <span class="p">[]]</span>
             <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp_tri</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;draw color&#39;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'draw color'</span><span class="p">):</span>
                         <span class="n">color</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-                        <span class="k">if</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">&#39;red&#39;</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">'red'</span><span class="p">:</span>
                             <span class="n">dest</span> <span class="o">=</span> <span class="n">shapes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                        <span class="k">elif</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">&#39;green&#39;</span><span class="p">:</span>
+                        <span class="k">elif</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">'green'</span><span class="p">:</span>
                             <span class="n">dest</span> <span class="o">=</span> <span class="n">shapes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-                        <span class="k">elif</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">&#39;blue&#39;</span><span class="p">:</span>
+                        <span class="k">elif</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">'blue'</span><span class="p">:</span>
                             <span class="n">dest</span> <span class="o">=</span> <span class="n">shapes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;Encountered unknown color </span><span class="si">{}</span><span class="s1">&#39;</span>
+                            <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Encountered unknown color </span><span class="si">{}</span><span class="s1">'</span>
                             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">color</span><span class="p">))</span>
 
-                    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;draw trinorm&#39;</span><span class="p">):</span>
-                        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;draw trinorm&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                        <span class="n">dest</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;{{ </span><span class="si">{}</span><span class="s1"> }}&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>
+                    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'draw trinorm'</span><span class="p">):</span>
+                        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'draw trinorm'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                        <span class="n">dest</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'{{ </span><span class="si">{}</span><span class="s1"> }}'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp_tri</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
                 <span class="k">pass</span>
 
-            <span class="n">tri</span> <span class="o">=</span> <span class="s1">&#39;{ { &#39;</span> <span class="o">+</span> <span class="s1">&#39; } { &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">,</span> <span class="n">shapes</span><span class="p">)))</span> <span class="o">+</span> <span class="s1">&#39; } }&#39;</span>
-            <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;set triangles(</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">) &#39;</span> <span class="o">+</span> <span class="n">tri</span><span class="p">)</span>
+            <span class="n">tri</span> <span class="o">=</span> <span class="s1">'{ { '</span> <span class="o">+</span> <span class="s1">' } { '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">,</span> <span class="n">shapes</span><span class="p">)))</span> <span class="o">+</span> <span class="s1">' } }'</span>
+            <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'set triangles(</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">) '</span> <span class="o">+</span> <span class="n">tri</span><span class="p">)</span>
 
-        <span class="n">trinorms</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
+        <span class="n">trinorms</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
         <span class="n">vmd_1</span> <span class="o">=</span> <span class="n">vmd_script_array</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">no_water_color</span><span class="o">=</span><span class="n">no_water_color</span><span class="p">,</span>
                                         <span class="n">one_water_color</span><span class="o">=</span><span class="n">one_water_color</span><span class="p">,</span>
                                         <span class="n">double_water_color</span><span class="o">=</span><span class="n">double_water_color</span><span class="p">)</span>
         <span class="n">vmd_text</span> <span class="o">=</span> <span class="n">vmd_1</span> <span class="o">+</span> <span class="n">trinorms</span> <span class="o">+</span> <span class="n">vmd_script_function</span>
 
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vmd_text</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">filename</span></div>
@@ -919,17 +919,17 @@
 <div class="viewcode-block" id="HoleAnalysis.min_radius">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.min_radius">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">min_radius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the minimum radius over all profiles as a function of q.&quot;&quot;&quot;</span>
-        <span class="n">profiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;profiles&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Return the minimum radius over all profiles as a function of q."""</span>
+        <span class="n">profiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profiles"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">profiles</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No profiles available. Try calling run()&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No profiles available. Try calling run()'</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">q</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">radius</span><span class="o">.</span><span class="n">min</span><span class="p">()]</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profiles</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span></div>
 
 
 <div class="viewcode-block" id="HoleAnalysis.delete_temporary_files">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.delete_temporary_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">delete_temporary_files</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete temporary files.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Delete temporary files."""</span>
         <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
@@ -944,13 +944,13 @@
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc_val</span><span class="p">,</span> <span class="n">exc_tb</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete temporary files on exit.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Delete temporary files on exit."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">delete_temporary_files</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_process_plot_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                             <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">,</span>
-                             <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Process the colors and linestyles for plotting.</span>
+                             <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span>
+                             <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Process the colors and linestyles for plotting.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -971,7 +971,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        (array-like, array-like, array-like)</span>
 <span class="sd">            frames, colors, linestyles</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">frames</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">frames</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">frames</span>
         <span class="k">else</span><span class="p">:</span>
@@ -992,11 +992,11 @@
 <div class="viewcode-block" id="HoleAnalysis.plot">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.plot">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-             <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">,</span>
-             <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">y_shift</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+             <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span>
+             <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">y_shift</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
              <span class="n">label</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-             <span class="n">legend_loc</span><span class="o">=</span><span class="s1">&#39;best&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Plot HOLE profiles :math:`R(\zeta)` in a 1D graph.</span>
+             <span class="n">legend_loc</span><span class="o">=</span><span class="s1">'best'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Plot HOLE profiles :math:`R(\zeta)` in a 1D graph.</span>
 
 <span class="sd">        Lines are colored according to the specified ``color`` or</span>
 <span class="sd">        drawn from the color map ``cmap``. One line is</span>
@@ -1034,10 +1034,10 @@
 <span class="sd">        -------</span>
 <span class="sd">        ax : :class:`~matplotlib.axes.Axes`</span>
 <span class="sd">             Axes with the plot, either `ax` or the current axes.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;profiles&quot;</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No profiles available. Try calling run()&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profiles"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No profiles available. Try calling run()'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -1052,8 +1052,8 @@
                     <span class="n">linestyle</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=-</span><span class="n">frame</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">frame</span><span class="p">),</span>
                     <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Pore coordinate $\zeta$ ($\AA$)&quot;</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;HOLE radius $R$ ($\AA$)&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Pore coordinate $\zeta$ ($\AA$)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"HOLE radius $R$ ($\AA$)"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">label</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="n">legend_loc</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">ax</span></div>
@@ -1062,10 +1062,10 @@
 <div class="viewcode-block" id="HoleAnalysis.plot3D">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.plot3D">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot3D</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-               <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">,</span>
-               <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_max</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-               <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;Frames&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Stacked 3D graph of profiles :math:`R(\zeta)`.</span>
+               <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span>
+               <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_max</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+               <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Frames'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Stacked 3D graph of profiles :math:`R(\zeta)`.</span>
 
 <span class="sd">        Lines are colored according to the specified ``color`` or</span>
 <span class="sd">        drawn from the color map ``cmap``. One line is</span>
@@ -1101,15 +1101,15 @@
 <span class="sd">        ax : :class:`~mpl_toolkits.mplot3d.Axes3D`</span>
 <span class="sd">             Axes with the plot, either `ax` or the current axes.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;profiles&quot;</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No profiles available. Try calling run()&#39;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profiles"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No profiles available. Try calling run()'</span><span class="p">)</span>
 
         <span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.mplot3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes3D</span>
 
         <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
-            <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">&#39;3d&#39;</span><span class="p">)</span>
+            <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">'3d'</span><span class="p">)</span>
 
         <span class="n">fcl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_plot_kwargs</span><span class="p">(</span><span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">,</span>
                                         <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span>
@@ -1130,9 +1130,9 @@
                     <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=-</span><span class="n">frame</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">frame</span><span class="p">),</span>
                     <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Pore coordinate $\zeta$ ($\AA$)&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Pore coordinate $\zeta$ ($\AA$)"</span><span class="p">)</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;HOLE radius $R$ ($\AA$)&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"HOLE radius $R$ ($\AA$)"</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 
         <span class="k">return</span> <span class="n">ax</span></div>
@@ -1141,7 +1141,7 @@
 <div class="viewcode-block" id="HoleAnalysis.over_order_parameters">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.over_order_parameters">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">over_order_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order_parameters</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get HOLE profiles sorted over order parameters ``order_parameters``.</span>
+<span class="w">        </span><span class="sd">"""Get HOLE profiles sorted over order parameters ``order_parameters``.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1157,26 +1157,26 @@
 <span class="sd">        collections.OrderedDict</span>
 <span class="sd">            sorted dictionary of {order_parameter:profile}</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;profiles&quot;</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No profiles available. Try calling run()&#39;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profiles"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No profiles available. Try calling run()'</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">order_parameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">IOError</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Data file not found: </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Data file not found: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">))</span>
             <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-                <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;Could not parse given file: </span><span class="si">{}</span><span class="s1">. &#39;</span>
-                       <span class="s1">&#39;`order_parameters` must be array-like &#39;</span>
-                       <span class="s1">&#39;or a filename with array data &#39;</span>
-                       <span class="s1">&#39;that can be read by np.loadtxt&#39;</span><span class="p">)</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Could not parse given file: </span><span class="si">{}</span><span class="s1">. '</span>
+                       <span class="s1">'`order_parameters` must be array-like '</span>
+                       <span class="s1">'or a filename with array data '</span>
+                       <span class="s1">'that can be read by np.loadtxt'</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">))</span>
 
         <span class="n">order_parameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_trajectory</span><span class="p">):</span>
-            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;The number of order parameters (</span><span class="si">{}</span><span class="s1">) must match the &#39;</span>
-                   <span class="s1">&#39;length of the trajectory (</span><span class="si">{}</span><span class="s1"> frames)&#39;</span><span class="p">)</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'The number of order parameters (</span><span class="si">{}</span><span class="s1">) must match the '</span>
+                   <span class="s1">'length of the trajectory (</span><span class="si">{}</span><span class="s1"> frames)'</span><span class="p">)</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">),</span>
                                         <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_trajectory</span><span class="p">)))</span>
 
@@ -1200,12 +1200,12 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_order_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order_parameters</span><span class="p">,</span>
                               <span class="n">aggregator</span><span class="o">=</span><span class="nb">min</span><span class="p">,</span>
                               <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                              <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span>
-                              <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                              <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;Minimum HOLE pore radius $r$ ($\AA$)&#39;</span><span class="p">,</span>
-                              <span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;Order parameter&#39;</span><span class="p">,</span>
+                              <span class="n">color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">,</span>
+                              <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                              <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s1">'Minimum HOLE pore radius $r$ ($\AA$)'</span><span class="p">,</span>
+                              <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Order parameter'</span><span class="p">,</span>
                               <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Plot HOLE radii over order parameters. This function needs</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Plot HOLE radii over order parameters. This function needs</span>
 <span class="sd">        an ``aggregator`` function to reduce the ``radius`` array to a</span>
 <span class="sd">        single value, e.g. ``min``, ``max``, or ``np.mean``.</span>
 
@@ -1240,7 +1240,7 @@
 <span class="sd">        ax : :class:`~matplotlib.axes.Axes`</span>
 <span class="sd">             Axes with the plot, either `ax` or the current axes.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">op_profiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">over_order_parameters</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">,</span>
                                                  <span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">)</span>
@@ -1260,7 +1260,7 @@
 <div class="viewcode-block" id="HoleAnalysis.gather">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.gather">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">gather</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gather the fields of each profile recarray together.</span>
+<span class="w">        </span><span class="sd">"""Gather the fields of each profile recarray together.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1275,7 +1275,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        dict</span>
 <span class="sd">            dictionary of fields</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">frames</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">frames</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">frames</span>
         <span class="n">frames</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">asiterable</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
@@ -1290,16 +1290,16 @@
             <span class="n">radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span>
             <span class="n">cen_line_Ds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">cen_line_Ds</span><span class="p">)</span>
 
-        <span class="n">dct</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;rxn_coord&#39;</span><span class="p">:</span> <span class="n">rxncoords</span><span class="p">,</span>
-               <span class="s1">&#39;radius&#39;</span><span class="p">:</span> <span class="n">radii</span><span class="p">,</span>
-               <span class="s1">&#39;cen_line_D&#39;</span><span class="p">:</span> <span class="n">cen_line_Ds</span><span class="p">}</span>
+        <span class="n">dct</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'rxn_coord'</span><span class="p">:</span> <span class="n">rxncoords</span><span class="p">,</span>
+               <span class="s1">'radius'</span><span class="p">:</span> <span class="n">radii</span><span class="p">,</span>
+               <span class="s1">'cen_line_D'</span><span class="p">:</span> <span class="n">cen_line_Ds</span><span class="p">}</span>
         <span class="k">return</span> <span class="n">dct</span></div>
 
 
 <div class="viewcode-block" id="HoleAnalysis.bin_radii">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.bin_radii">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">bin_radii</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Collects the pore radii into bins by reaction coordinate.</span>
+<span class="w">        </span><span class="sd">"""Collects the pore radii into bins by reaction coordinate.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1324,9 +1324,9 @@
 <span class="sd">            List of radii present in each bin</span>
 <span class="sd">        array of (float, float)</span>
 <span class="sd">            Edges of each bin</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">agg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">coords</span> <span class="o">=</span> <span class="n">agg</span><span class="p">[</span><span class="s1">&#39;rxn_coord&#39;</span><span class="p">]</span>
+        <span class="n">coords</span> <span class="o">=</span> <span class="n">agg</span><span class="p">[</span><span class="s1">'rxn_coord'</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">util</span><span class="o">.</span><span class="n">iterable</span><span class="p">(</span><span class="n">bins</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">range</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1342,11 +1342,11 @@
 
         <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
         <span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
-        <span class="n">radii</span> <span class="o">=</span> <span class="n">agg</span><span class="p">[</span><span class="s1">&#39;radius&#39;</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span>
+        <span class="n">radii</span> <span class="o">=</span> <span class="n">agg</span><span class="p">[</span><span class="s1">'radius'</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span>
         <span class="c1"># left: inserts at i where coords[:i] &lt; edge</span>
         <span class="c1"># right: inserts at i where coords[:i] &lt;= edge</span>
         <span class="c1"># r_ concatenates</span>
-        <span class="n">bin_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">coords</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">&#39;right&#39;</span><span class="p">)]</span>
+        <span class="n">bin_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">coords</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)]</span>
         <span class="n">binned</span> <span class="o">=</span> <span class="p">[</span><span class="n">radii</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bin_idx</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">bin_idx</span><span class="p">[</span><span class="mi">1</span><span class="p">:])]</span>
         <span class="k">return</span> <span class="n">binned</span><span class="p">,</span> <span class="n">bins</span></div>
 
@@ -1355,7 +1355,7 @@
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.histogram_radii">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">histogram_radii</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">aggregator</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                         <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Histograms the pore radii into bins by reaction coordinate,</span>
+<span class="w">        </span><span class="sd">"""Histograms the pore radii into bins by reaction coordinate,</span>
 <span class="sd">        aggregate the radii with an `aggregator` function, and returns the</span>
 <span class="sd">        aggregated radii and bin edges.</span>
 
@@ -1385,7 +1385,7 @@
 <span class="sd">            histogrammed, aggregate value of radii</span>
 <span class="sd">        array of (float, float)</span>
 <span class="sd">            Edges of each bin</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">binned</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bin_radii</span><span class="p">(</span><span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="nb">range</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">aggregator</span><span class="p">,</span> <span class="n">binned</span><span class="p">))),</span> <span class="n">bins</span></div>
 
@@ -1393,13 +1393,13 @@
 <div class="viewcode-block" id="HoleAnalysis.plot_mean_profile">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.plot_mean_profile">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot_mean_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                          <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span>
-                          <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                          <span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;Frame&#39;</span><span class="p">,</span> <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+                          <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">,</span>
+                          <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                          <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Frame'</span><span class="p">,</span> <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
                           <span class="n">n_std</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                          <span class="n">legend_loc</span><span class="o">=</span><span class="s1">&#39;best&#39;</span><span class="p">,</span>
+                          <span class="n">legend_loc</span><span class="o">=</span><span class="s1">'best'</span><span class="p">,</span>
                           <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Collects the pore radii into bins by reaction coordinate.</span>
+<span class="w">        </span><span class="sd">"""Collects the pore radii into bins by reaction coordinate.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1440,7 +1440,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        ax : :class:`~matplotlib.axes.Axes`</span>
 <span class="sd">             Axes with the plot, either `ax` or the current axes.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">binned</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bin_radii</span><span class="p">(</span><span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="nb">range</span><span class="p">)</span>
         <span class="n">mean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="n">binned</span><span class="p">)))</span>
@@ -1451,11 +1451,11 @@
             <span class="n">std</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">,</span> <span class="n">binned</span><span class="p">)))</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">midpoints</span><span class="p">,</span> <span class="n">mean</span><span class="o">-</span><span class="p">(</span><span class="n">n_std</span><span class="o">*</span><span class="n">std</span><span class="p">),</span> <span class="n">mean</span><span class="o">+</span><span class="p">(</span><span class="n">n_std</span><span class="o">*</span><span class="n">std</span><span class="p">),</span>
                             <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">fill_alpha</span><span class="p">,</span>
-                            <span class="n">label</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">{}</span><span class="s1"> std&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n_std</span><span class="p">))</span>
+                            <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> std'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n_std</span><span class="p">))</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">midpoints</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
-                <span class="n">linestyle</span><span class="o">=</span><span class="n">linestyle</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Pore coordinate $\zeta$ ($\AA$)&quot;</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;HOLE radius $R$ ($\AA$)&quot;</span><span class="p">)</span>
+                <span class="n">linestyle</span><span class="o">=</span><span class="n">linestyle</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Pore coordinate $\zeta$ ($\AA$)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"HOLE radius $R$ ($\AA$)"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">legend</span><span class="p">:</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="n">legend_loc</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">ax</span></div>
@@ -1466,12 +1466,12 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">plot3D_order_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order_parameters</span><span class="p">,</span>
                                 <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                                 <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                                <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">,</span>
-                                <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                                <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span>
+                                <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                                 <span class="n">r_max</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                                <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;Order parameter&#39;</span><span class="p">,</span>
+                                <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s1">'Order parameter'</span><span class="p">,</span>
                                 <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Plot HOLE radii over order parameters as a 3D graph.</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Plot HOLE radii over order parameters as a 3D graph.</span>
 
 <span class="sd">        Lines are colored according to the specified ``color`` or</span>
 <span class="sd">        drawn from the color map ``cmap``. One line is</span>
@@ -1510,7 +1510,7 @@
 <span class="sd">        ax: : class: `~mpl_toolkits.mplot3d.Axes3D`</span>
 <span class="sd">             Axes with the plot, either `ax` or the current axes.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">op_profiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">over_order_parameters</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">,</span>
                                                  <span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">)</span>
 
@@ -1518,7 +1518,7 @@
 
         <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
-            <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">&#39;3d&#39;</span><span class="p">)</span>
+            <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">'3d'</span><span class="p">)</span>
 
         <span class="n">ocl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_plot_kwargs</span><span class="p">(</span><span class="n">frames</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">op_profiles</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
                                         <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span>
@@ -1539,9 +1539,9 @@
                     <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="o">-</span><span class="n">op</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="p">),</span>
                     <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Pore coordinate $\zeta$ ($\AA$)&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Pore coordinate $\zeta$ ($\AA$)"</span><span class="p">)</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;HOLE radius $R$ ($\AA$)&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"HOLE radius $R$ ($\AA$)"</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">ax</span></div>
 </div>

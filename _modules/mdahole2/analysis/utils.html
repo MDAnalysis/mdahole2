@@ -30,8 +30,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/js/versions.js"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -133,7 +133,7 @@
 <span class="c1">#</span>
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">HOLE Analysis --- :mod:`mdahole2.analysis.utils`</span>
 <span class="sd">=========================================================</span>
 
@@ -142,7 +142,7 @@
 <span class="sd">:Copyright: GNU Public License v3</span>
 
 <span class="sd">Helper functions used in :mod:`mdahole2.analysis.hole`</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
@@ -160,25 +160,25 @@
 
 <div class="viewcode-block" id="write_simplerad2">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.utils.write_simplerad2">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">write_simplerad2</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">&quot;simple2.rad&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write the built-in radii in :data:`SIMPLE2_RAD` to `filename`.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_simplerad2</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"simple2.rad"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Write the built-in radii in :data:`SIMPLE2_RAD` to `filename`.</span>
 
 <span class="sd">    Does nothing if `filename` already exists.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    filename : str, optional</span>
-<span class="sd">       output file name; the default is &quot;simple2.rad&quot;</span>
+<span class="sd">       output file name; the default is "simple2.rad"</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    filename : str</span>
 <span class="sd">       returns the name of the data file</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">rad</span><span class="p">:</span>
-            <span class="n">rad</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">SIMPLE2_RAD</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Created simple radii file </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">))</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">rad</span><span class="p">:</span>
+            <span class="n">rad</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">SIMPLE2_RAD</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Created simple radii file </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">filename</span></div>
 
 
@@ -188,7 +188,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">check_and_fix_long_filename</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">curdir</span><span class="p">,</span>
                                 <span class="n">max_length</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span>
                                 <span class="n">make_symlink</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a file name suitable for HOLE.</span>
+<span class="w">    </span><span class="sd">"""Return a file name suitable for HOLE.</span>
 
 <span class="sd">    HOLE is limited to filenames &lt;= ``max_length``. This method</span>
 
@@ -205,7 +205,7 @@
 <span class="sd">    tmpdir : str, optional</span>
 <span class="sd">        By default the temporary directory is created inside the current</span>
 <span class="sd">        directory in order to keep that path name short. This can be changed</span>
-<span class="sd">        with the `tmpdir` keyword (e.g. one can use &quot;/tmp&quot;). The default is</span>
+<span class="sd">        with the `tmpdir` keyword (e.g. one can use "/tmp"). The default is</span>
 <span class="sd">        the current directory :data:`os.path.curdir`.</span>
 
 <span class="sd">    Returns</span>
@@ -219,18 +219,18 @@
 <span class="sd">    RuntimeError</span>
 <span class="sd">        If none of the tricks for filename shortening worked. In this case,</span>
 <span class="sd">        manually rename the file or recompile your version of HOLE.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">max_length</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">filename</span>
 
-    <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;HOLE will not read </span><span class="si">{}</span><span class="s1"> &#39;</span>
-           <span class="s1">&#39;because it has more than </span><span class="si">{}</span><span class="s1"> characters.&#39;</span><span class="p">)</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'HOLE will not read </span><span class="si">{}</span><span class="s1"> '</span>
+           <span class="s1">'because it has more than </span><span class="si">{}</span><span class="s1"> characters.'</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">max_length</span><span class="p">))</span>
 
     <span class="c1"># try a relative path</span>
     <span class="n">new_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_name</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">max_length</span><span class="p">:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;Using relative path: </span><span class="si">{}</span><span class="s1"> -&gt; </span><span class="si">{}</span><span class="s1">&#39;</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Using relative path: </span><span class="si">{}</span><span class="s1"> -&gt; </span><span class="si">{}</span><span class="s1">'</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">new_name</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">new_name</span>
 
@@ -249,11 +249,11 @@
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">newname</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">max_length</span><span class="p">:</span>
             <span class="n">os</span><span class="o">.</span><span class="n">symlink</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">newname</span><span class="p">)</span>
-            <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;Using symlink: </span><span class="si">{}</span><span class="s1"> -&gt; </span><span class="si">{}</span><span class="s1">&#39;</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Using symlink: </span><span class="si">{}</span><span class="s1"> -&gt; </span><span class="si">{}</span><span class="s1">'</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">newname</span><span class="p">))</span>
             <span class="k">return</span> <span class="n">newname</span>
 
-    <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;Failed to shorten filename </span><span class="si">{}</span><span class="s1">&#39;</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Failed to shorten filename </span><span class="si">{}</span><span class="s1">'</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">))</span></div>
 
 
@@ -261,7 +261,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">set_up_hole_input</span><span class="p">(</span><span class="n">pdbfile</span><span class="p">,</span>
                       <span class="n">infile_text</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                       <span class="n">infile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                      <span class="n">sphpdb_file</span><span class="o">=</span><span class="s1">&#39;hole.sph&#39;</span><span class="p">,</span>
+                      <span class="n">sphpdb_file</span><span class="o">=</span><span class="s1">'hole.sph'</span><span class="p">,</span>
                       <span class="n">vdwradii_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                       <span class="n">tmpdir</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">curdir</span><span class="p">,</span>
                       <span class="n">sample</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
@@ -274,12 +274,12 @@
                       <span class="n">dcd</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                       <span class="n">dcd_iniskip</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
                       <span class="n">dcd_step</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate HOLE input for the parameters.</span>
+<span class="w">    </span><span class="sd">"""Generate HOLE input for the parameters.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    pdbfile : str</span>
-<span class="sd">        The `filename` is used as input for HOLE in the &quot;COORD&quot; card of the</span>
+<span class="sd">        The `filename` is used as input for HOLE in the "COORD" card of the</span>
 <span class="sd">        input file.  It specifies the name of a PDB coordinate file to be</span>
 <span class="sd">        used. This must be in Brookhaven protein databank format or</span>
 <span class="sd">        something closely approximating this. Both ATOM and HETATM records</span>
@@ -302,13 +302,13 @@
 <span class="sd">        are the sphere radii. All centres are assigned the atom name QSS and</span>
 <span class="sd">        residue name SPH and the residue number is set to the storage</span>
 <span class="sd">        number of the centre. In VMD, sph</span>
-<span class="sd">        objects are best displayed as &quot;Points&quot;. Displaying .sph objects</span>
+<span class="sd">        objects are best displayed as "Points". Displaying .sph objects</span>
 <span class="sd">        rather than rendered or dot surfaces can be useful to analyze the</span>
 <span class="sd">        distance of particular atoms from the sphere-centre line.</span>
 <span class="sd">        .sph files can be used to produce molecular graphical</span>
 <span class="sd">        output from a hole run, by using the</span>
 <span class="sd">        :program:`sph_process` program to read the .sph file.</span>
-<span class="sd">        Default: &#39;hole.sph&#39;</span>
+<span class="sd">        Default: 'hole.sph'</span>
 
 <span class="sd">    vdwradii_file: str, optional</span>
 <span class="sd">        path to the file specifying van der Waals radii for each atom. If</span>
@@ -337,9 +337,9 @@
 <span class="sd">        has been reached. This may need to be increased for large channels,</span>
 <span class="sd">        or reduced for small channels. Default: 22.0</span>
 
-<span class="sd">    cpoint : array_like, &#39;center_of_geometry&#39; or None, optional</span>
+<span class="sd">    cpoint : array_like, 'center_of_geometry' or None, optional</span>
 <span class="sd">        coordinates of a point inside the pore, e.g. ``[12.3, 0.7,</span>
-<span class="sd">        18.55]``. If set to ``None`` (the default) then HOLE&#39;s own search</span>
+<span class="sd">        18.55]``. If set to ``None`` (the default) then HOLE's own search</span>
 <span class="sd">        algorithm is used.</span>
 <span class="sd">        ``cpoint`` specifies a point which lies within the channel. For</span>
 <span class="sd">        simple channels (e.g. gramicidin), results do not show great</span>
@@ -353,7 +353,7 @@
 <span class="sd">        If this card is not specified, then HOLE (from version 2.2)</span>
 <span class="sd">        attempts to guess where the channel will be. The procedure</span>
 <span class="sd">        assumes the channel is reasonably symmetric. The initial guess on</span>
-<span class="sd">        cpoint will be the centroid of all alpha carbon atoms (name &#39;CA&#39;</span>
+<span class="sd">        cpoint will be the centroid of all alpha carbon atoms (name 'CA'</span>
 <span class="sd">        in pdb file). This is then refined by a crude grid search up to 5</span>
 <span class="sd">        Å from the original position. This procedure works most of the</span>
 <span class="sd">        time but is far from infallible — results should be</span>
@@ -389,7 +389,7 @@
 <span class="sd">        Determines the output of output in the ``outfile``.</span>
 <span class="sd">        For automated processing, this must be &lt; 3.</span>
 <span class="sd">        0: Full text output,</span>
-<span class="sd">        1: All text output given except &quot;run in progress&quot; (i.e.,</span>
+<span class="sd">        1: All text output given except "run in progress" (i.e.,</span>
 <span class="sd">        detailed contemporary description of what HOLE is doing).</span>
 <span class="sd">        2: Ditto plus no graph type output - only leaving minimum</span>
 <span class="sd">        radius and conductance calculations.</span>
@@ -423,7 +423,7 @@
 <span class="sd">    str</span>
 <span class="sd">        input text to run HOLE</span>
 
-<span class="sd">    &quot;&quot;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">IGNORE_RESIDUES</span><span class="p">)</span>
+<span class="sd">    """</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">IGNORE_RESIDUES</span><span class="p">)</span>
     <span class="n">short_filename</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">pdbfile</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">vdwradii_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">vdwradii_file</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">vdwradii_file</span><span class="p">,</span>
@@ -437,7 +437,7 @@
     <span class="k">if</span> <span class="n">infile_text</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">infile_text</span> <span class="o">=</span> <span class="n">hole_input</span>
 
-    <span class="n">residues</span> <span class="o">=</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ignore_residues</span><span class="p">)</span>
+    <span class="n">residues</span> <span class="o">=</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ignore_residues</span><span class="p">)</span>
 
     <span class="n">infile_text</span> <span class="o">=</span> <span class="n">infile_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">pdbfile</span><span class="p">,</span>
                                      <span class="n">coordinates</span><span class="o">=</span><span class="n">short_filename</span><span class="p">,</span>
@@ -450,32 +450,32 @@
 
     <span class="k">if</span> <span class="n">random_seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">random_seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">random_seed</span><span class="p">)</span>
-        <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">&#39;random_seed&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">random_seed</span><span class="p">)</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Fixed random number seed </span><span class="si">{}</span><span class="s2"> for reproducible &quot;</span>
-                    <span class="s2">&quot;runs.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">random_seed</span><span class="p">))</span>
+        <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">'random_seed'</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">random_seed</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Fixed random number seed </span><span class="si">{}</span><span class="s2"> for reproducible "</span>
+                    <span class="s2">"runs."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">random_seed</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="n">cpoint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cpoint</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="n">infile_text</span> <span class="o">+=</span> <span class="s1">&#39;CPOINT &#39;</span> <span class="o">+</span> <span class="n">cpoint</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
+            <span class="n">infile_text</span> <span class="o">+=</span> <span class="s1">'CPOINT '</span> <span class="o">+</span> <span class="n">cpoint</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">&#39;cpoint&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="n">cpoint</span><span class="p">)</span>
+            <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">'cpoint'</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="n">cpoint</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;HOLE will guess CPOINT&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"HOLE will guess CPOINT"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">cvect</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">&#39;cvect&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="n">cvect</span><span class="p">)</span>
+        <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">'cvect'</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="n">cvect</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;HOLE will guess CVECT&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"HOLE will guess CVECT"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">dcd</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">&#39;dcd&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dcd</span><span class="o">=</span><span class="n">dcd</span><span class="p">,</span>
+        <span class="n">infile_text</span> <span class="o">+=</span> <span class="n">hole_lines</span><span class="p">[</span><span class="s1">'dcd'</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dcd</span><span class="o">=</span><span class="n">dcd</span><span class="p">,</span>
                                                 <span class="n">iniskip</span><span class="o">=</span><span class="n">dcd_iniskip</span><span class="p">,</span>
                                                 <span class="n">step</span><span class="o">=</span><span class="n">dcd_step</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">infile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">infile</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">infile</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">infile_text</span><span class="p">)</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;Wrote HOLE input file </span><span class="si">{}</span><span class="s1"> for inspection&#39;</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Wrote HOLE input file </span><span class="si">{}</span><span class="s1"> for inspection'</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">infile</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">infile_text</span>
@@ -484,7 +484,7 @@
 <div class="viewcode-block" id="run_hole">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.utils.run_hole">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_hole</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">infile_text</span><span class="p">,</span> <span class="n">executable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the HOLE program.</span>
+<span class="w">    </span><span class="sd">"""Run the HOLE program.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -500,70 +500,70 @@
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
 <span class="sd">        Output file name</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
         <span class="n">proc</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">(</span><span class="n">executable</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span>
                                 <span class="n">stdout</span><span class="o">=</span><span class="n">output</span><span class="p">)</span>
-        <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span> <span class="o">=</span> <span class="n">proc</span><span class="o">.</span><span class="n">communicate</span><span class="p">(</span><span class="n">infile_text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+        <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span> <span class="o">=</span> <span class="n">proc</span><span class="o">.</span><span class="n">communicate</span><span class="p">(</span><span class="n">infile_text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">))</span>
 
     <span class="c1"># check output in case of errors</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">output</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s1">&#39;*** ERROR ***&#39;</span><span class="p">,</span> <span class="s1">&#39;ERROR&#39;</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s1">'*** ERROR ***'</span><span class="p">,</span> <span class="s1">'ERROR'</span><span class="p">)):</span>
                 <span class="n">proc</span><span class="o">.</span><span class="n">returncode</span> <span class="o">=</span> <span class="mi">255</span>
                 <span class="k">break</span>
 
     <span class="c1"># die in case of error</span>
     <span class="k">if</span> <span class="n">proc</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;HOLE failure (</span><span class="si">{}</span><span class="s1">). Check output </span><span class="si">{}</span><span class="s1">&#39;</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s1">'HOLE failure (</span><span class="si">{}</span><span class="s1">). Check output </span><span class="si">{}</span><span class="s1">'</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">fatal</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">outfile</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">stderr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">fatal</span><span class="p">(</span><span class="n">stderr</span><span class="p">)</span>
         <span class="k">raise</span> <span class="n">ApplicationError</span><span class="p">(</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span>
                                <span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">executable</span><span class="p">,</span> <span class="n">outfile</span><span class="p">))</span>
 
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;HOLE finished. Output: </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">outfile</span><span class="p">))</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'HOLE finished. Output: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">outfile</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">outfile</span></div>
 
 
 
 <div class="viewcode-block" id="collect_hole">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.utils.collect_hole">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">collect_hole</span><span class="p">(</span><span class="n">outfile</span><span class="o">=</span><span class="s1">&#39;hole.out&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect data from HOLE output.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">collect_hole</span><span class="p">(</span><span class="n">outfile</span><span class="o">=</span><span class="s1">'hole.out'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Collect data from HOLE output.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    outfile: str, optional</span>
-<span class="sd">        HOLE output file to read. Default: &#39;hole.out&#39;</span>
+<span class="sd">        HOLE output file to read. Default: 'hole.out'</span>
 
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    dict</span>
 <span class="sd">        Dictionary of HOLE profiles as record arrays</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">fmt</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">FORTRANReader</span><span class="p">(</span><span class="s1">&#39;3F12&#39;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">FORTRANReader</span><span class="p">(</span><span class="s1">'3F12'</span><span class="p">)</span>
     <span class="n">recarrays</span> <span class="o">=</span> <span class="p">{}</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
         <span class="n">toggle_read</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="n">profile</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">output</span><span class="p">:</span>
             <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span>  <span class="c1"># preserve columns in FORTRAN output</span>
             <span class="c1"># multiple frames from dcd in?</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Starting calculation for position number&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Starting calculation for position number"</span><span class="p">):</span>
                 <span class="n">fields</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
                 <span class="n">profile</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">fields</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
                 <span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Started reading profile </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">profile</span><span class="p">))</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'Started reading profile </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">profile</span><span class="p">))</span>
                 <span class="k">continue</span>
 
             <span class="c1"># found data</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39; cenxyz.cvec&#39;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">' cenxyz.cvec'</span><span class="p">):</span>
                 <span class="n">toggle_read</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Started reading data&#39;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'Started reading data'</span><span class="p">)</span>
                 <span class="k">continue</span>
 
             <span class="k">if</span> <span class="n">toggle_read</span><span class="p">:</span>
@@ -571,7 +571,7 @@
                     <span class="k">try</span><span class="p">:</span>
                         <span class="n">rxncoord</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">cenlineD</span> <span class="o">=</span> <span class="n">fmt</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
                     <span class="k">except</span><span class="p">:</span>
-                        <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;Problem parsing line: </span><span class="si">{}</span><span class="s1">. Check output file </span><span class="si">{}</span><span class="s1">&#39;</span>
+                        <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Problem parsing line: </span><span class="si">{}</span><span class="s1">. Check output file </span><span class="si">{}</span><span class="s1">'</span>
                         <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">outfile</span><span class="p">))</span>
                         <span class="k">raise</span>
                     <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">rxncoord</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">cenlineD</span><span class="p">))</span>
@@ -579,9 +579,9 @@
                 <span class="c1"># end of data</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">toggle_read</span> <span class="o">=</span> <span class="kc">False</span>
-                    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;rxn_coord&#39;</span><span class="p">,</span> <span class="s1">&#39;radius&#39;</span><span class="p">,</span> <span class="s1">&#39;cen_line_D&#39;</span><span class="p">]</span>
+                    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'rxn_coord'</span><span class="p">,</span> <span class="s1">'radius'</span><span class="p">,</span> <span class="s1">'cen_line_D'</span><span class="p">]</span>
                     <span class="n">recarr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rec</span><span class="o">.</span><span class="n">fromrecords</span><span class="p">(</span><span class="n">records</span><span class="p">,</span>
-                                                <span class="n">formats</span><span class="o">=</span><span class="s1">&#39;f8, f8, f8&#39;</span><span class="p">,</span>
+                                                <span class="n">formats</span><span class="o">=</span><span class="s1">'f8, f8, f8'</span><span class="p">,</span>
                                                 <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>
                     <span class="n">recarrays</span><span class="p">[</span><span class="n">profile</span><span class="p">]</span> <span class="o">=</span> <span class="n">recarr</span>
 
@@ -591,24 +591,24 @@
 
 <div class="viewcode-block" id="create_vmd_surface">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.utils.create_vmd_surface">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">create_vmd_surface</span><span class="p">(</span><span class="n">sphpdb</span><span class="o">=</span><span class="s1">&#39;hole.sph&#39;</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_vmd_surface</span><span class="p">(</span><span class="n">sphpdb</span><span class="o">=</span><span class="s1">'hole.sph'</span><span class="p">,</span>
                        <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                       <span class="n">sph_process</span><span class="o">=</span><span class="s1">&#39;sph_process&#39;</span><span class="p">,</span>
-                       <span class="n">sos_triangle</span><span class="o">=</span><span class="s1">&#39;sos_triangle&#39;</span><span class="p">,</span>
+                       <span class="n">sph_process</span><span class="o">=</span><span class="s1">'sph_process'</span><span class="p">,</span>
+                       <span class="n">sos_triangle</span><span class="o">=</span><span class="s1">'sos_triangle'</span><span class="p">,</span>
                        <span class="n">dot_density</span><span class="o">=</span><span class="mi">15</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create VMD surface file from sphpdb file.</span>
+<span class="w">    </span><span class="sd">"""Create VMD surface file from sphpdb file.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    sphpdb: str, optional</span>
-<span class="sd">        sphpdb file to read. Default: &#39;hole.sph&#39;</span>
+<span class="sd">        sphpdb file to read. Default: 'hole.sph'</span>
 <span class="sd">    filename: str, optional</span>
 <span class="sd">        output VMD surface file. If ``None``, a temporary file</span>
 <span class="sd">        is generated. Default: ``None``</span>
 <span class="sd">    sph_process: str, optional</span>
-<span class="sd">        Executable for ``sph_process`` program. Default: &#39;sph_process&#39;</span>
+<span class="sd">        Executable for ``sph_process`` program. Default: 'sph_process'</span>
 <span class="sd">    sos_triangle: str, optional</span>
-<span class="sd">        Executable for ``sos_triangle`` program. Default: &#39;sos_triangle&#39;</span>
+<span class="sd">        Executable for ``sos_triangle`` program. Default: 'sos_triangle'</span>
 <span class="sd">    dot_density: int, optional</span>
 <span class="sd">        density of facets for generating a 3D pore representation.</span>
 <span class="sd">        The number controls the density of dots that will be used.</span>
@@ -625,14 +625,14 @@
 <span class="sd">    str</span>
 <span class="sd">        the output filename for the VMD surface</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">fd</span><span class="p">,</span> <span class="n">tmp_sos</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.sos&quot;</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">fd</span><span class="p">,</span> <span class="n">tmp_sos</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">".sos"</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fd</span><span class="p">)</span>
 
     <span class="n">sph_process_path</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">sph_process</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">sph_process_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">errno</span><span class="o">.</span><span class="n">ENOENT</span><span class="p">,</span> <span class="n">exe_err</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">sph_process</span><span class="p">,</span>
-                                                   <span class="n">kw</span><span class="o">=</span><span class="s1">&#39;sph_process&#39;</span><span class="p">))</span>
+                                                   <span class="n">kw</span><span class="o">=</span><span class="s1">'sph_process'</span><span class="p">))</span>
     <span class="n">base_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">sph_process_path</span><span class="p">)</span>
 
     <span class="n">sos_triangle_path</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">sos_triangle</span><span class="p">)</span>
@@ -641,33 +641,33 @@
         <span class="n">sos_triangle_path</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">sos_triangle_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">errno</span><span class="o">.</span><span class="n">ENOENT</span><span class="p">,</span> <span class="n">exe_err</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">sos_triangle</span><span class="p">,</span>
-                                                   <span class="n">kw</span><span class="o">=</span><span class="s1">&#39;sos_triangle&#39;</span><span class="p">))</span>
+                                                   <span class="n">kw</span><span class="o">=</span><span class="s1">'sos_triangle'</span><span class="p">))</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">output</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">([</span><span class="n">sph_process_path</span><span class="p">,</span> <span class="s2">&quot;-sos&quot;</span><span class="p">,</span> <span class="s2">&quot;-dotden&quot;</span><span class="p">,</span>
-                                          <span class="nb">str</span><span class="p">(</span><span class="n">dot_density</span><span class="p">),</span> <span class="s2">&quot;-color&quot;</span><span class="p">,</span> <span class="n">sphpdb</span><span class="p">,</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">([</span><span class="n">sph_process_path</span><span class="p">,</span> <span class="s2">"-sos"</span><span class="p">,</span> <span class="s2">"-dotden"</span><span class="p">,</span>
+                                          <span class="nb">str</span><span class="p">(</span><span class="n">dot_density</span><span class="p">),</span> <span class="s2">"-color"</span><span class="p">,</span> <span class="n">sphpdb</span><span class="p">,</span>
                                           <span class="n">tmp_sos</span><span class="p">],</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">STDOUT</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
         <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp_sos</span><span class="p">)</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">fatal</span><span class="p">(</span><span class="s2">&quot;sph_process failed (</span><span class="si">{0}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">))</span>
-        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="s2">&quot;sph_process failed&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">fatal</span><span class="p">(</span><span class="s2">"sph_process failed (</span><span class="si">{0}</span><span class="s2">)"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="s2">"sph_process failed"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
     <span class="k">except</span><span class="p">:</span>
         <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp_sos</span><span class="p">)</span>
         <span class="k">raise</span>
 
     <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fd</span><span class="p">,</span> <span class="n">filename</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.sos&quot;</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">fd</span><span class="p">,</span> <span class="n">filename</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">".sos"</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fd</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Could check: os.devnull if subprocess.DEVNULL not available (&gt;3.3)</span>
         <span class="c1"># Suppress stderr messages of sos_triangle</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp_sos</span><span class="p">)</span> <span class="k">as</span> <span class="n">sos</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">triangles</span><span class="p">,</span> \
-                <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">devnull</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">FNULL</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp_sos</span><span class="p">)</span> <span class="k">as</span> <span class="n">sos</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">triangles</span><span class="p">,</span> \
+                <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">devnull</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">FNULL</span><span class="p">:</span>
             <span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">(</span>
-                <span class="p">[</span><span class="n">sos_triangle_path</span><span class="p">,</span> <span class="s2">&quot;-s&quot;</span><span class="p">],</span> <span class="n">stdin</span><span class="o">=</span><span class="n">sos</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">triangles</span><span class="p">,</span>
+                <span class="p">[</span><span class="n">sos_triangle_path</span><span class="p">,</span> <span class="s2">"-s"</span><span class="p">],</span> <span class="n">stdin</span><span class="o">=</span><span class="n">sos</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">triangles</span><span class="p">,</span>
                 <span class="n">stderr</span><span class="o">=</span><span class="n">FNULL</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">fatal</span><span class="p">(</span><span class="s2">&quot;sos_triangle failed (</span><span class="si">{0}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">))</span>
-        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="s2">&quot;sos_triangle failed&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">fatal</span><span class="p">(</span><span class="s2">"sos_triangle failed (</span><span class="si">{0}</span><span class="s2">)"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="s2">"sos_triangle failed"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
     <span class="k">finally</span><span class="p">:</span>
         <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp_sos</span><span class="p">)</span>
 

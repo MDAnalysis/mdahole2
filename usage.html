@@ -31,8 +31,8 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/versions.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -126,8 +126,8 @@
   <section id="usage">
 <h1>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h1>
 <p>This toolkit contains the tools to interface with <a class="reference external" href="http://www.holeprogram.org">HOLE</a>
-<span id="id1">[<a class="reference internal" href="references.html#id2" title="O.S. Smart, J.M. Goodfellow, and B.A. Wallace. The pore dimensions of gramicidin a. Biophysical Journal, 65(6):2455-2460, 1993. doi:https://doi.org/10.1016/S0006-3495(93)81293-1.">SGW93</a>, <a class="reference internal" href="references.html#id3" title="Oliver S. Smart, Joseph G. Neduvelil, Xiaonan Wang, B.A. Wallace, and Mark S.P. Sansom. Hole: a program for the analysis of the pore dimensions of ion channel structural models. Journal of Molecular Graphics, 14(6):354-360, 1996. doi:https://doi.org/10.1016/S0263-7855(97)00009-X.">SNW+96</a>]</span> to analyse an ion channel pore or transporter
-pathway <span id="id2">[<a class="reference internal" href="references.html#id4" title="Lukas S. Stelzl, Philip W. Fowler, Mark S.P. Sansom, and Oliver Beckstein. Flexible gates generate occluded intermediates in the transport cycle of lacy. Journal of Molecular Biology, 426(3):735-751, 2014. doi:https://doi.org/10.1016/j.jmb.2013.10.024.">SFSB14</a>]</span>.</p>
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id2" title="O.S. Smart, J.M. Goodfellow, and B.A. Wallace. The pore dimensions of gramicidin a. Biophysical Journal, 65(6):2455-2460, 1993. doi:https://doi.org/10.1016/S0006-3495(93)81293-1.">SGW93</a>, <a class="reference internal" href="references.html#id3" title="Oliver S. Smart, Joseph G. Neduvelil, Xiaonan Wang, B.A. Wallace, and Mark S.P. Sansom. Hole: a program for the analysis of the pore dimensions of ion channel structural models. Journal of Molecular Graphics, 14(6):354-360, 1996. doi:https://doi.org/10.1016/S0263-7855(97)00009-X.">SNW+96</a>]</span> to analyse an ion channel pore or transporter
+pathway <span class="bibtex-citation" id="id2">[<a class="reference internal" href="references.html#id4" title="Lukas S. Stelzl, Philip W. Fowler, Mark S.P. Sansom, and Oliver Beckstein. Flexible gates generate occluded intermediates in the transport cycle of lacy. Journal of Molecular Biology, 426(3):735-751, 2014. doi:https://doi.org/10.1016/j.jmb.2013.10.024.">SFSB14</a>]</span>.</p>
 <section id="finding-your-hole-executable">
 <h2>Finding your hole executable<a class="headerlink" href="#finding-your-hole-executable" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> is a Python package that interfaces with the <a class="reference external" href="http://www.holeprogram.org">HOLE</a> program.
@@ -141,7 +141,7 @@ then you will need to specify a path to your <code class="docutils literal notra
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.tests.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PDB_HOLE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mdahole2.analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">hole</span>
 
-<span class="n">profiles</span> <span class="o">=</span> <span class="n">hole</span><span class="p">(</span><span class="n">PDB_HOLE</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;/path/to/hole&#39;</span><span class="p">)</span>
+<span class="n">profiles</span> <span class="o">=</span> <span class="n">hole</span><span class="p">(</span><span class="n">PDB_HOLE</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="s1">'/path/to/hole'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>For example, if you installed HOLE from the original source, the executable
@@ -157,7 +157,7 @@ is in your <code class="docutils literal notranslate"><span class="pre">PATH</sp
 
 <span class="n">profiles</span> <span class="o">=</span> <span class="n">hole</span><span class="p">(</span><span class="n">PDB_HOLE</span><span class="p">)</span>
 <span class="c1"># to create a VMD surface of the pore</span>
-<span class="n">hole2</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">&#39;hole.vmd&#39;</span><span class="p">)</span>
+<span class="n">hole2</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'hole.vmd'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">profiles</span></code> is a dictionary of HOLE profiles, indexed by the frame number. If
@@ -200,7 +200,7 @@ the <code class="xref py py-meth docutils literal notranslate"><span class="pre"
 
 <span class="n">ha</span> <span class="o">=</span> <span class="n">HoleAnalysis</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
 <span class="n">ha</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-<span class="n">ha</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">&#39;hole.vmd&#39;</span><span class="p">)</span>
+<span class="n">ha</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'hole.vmd'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The VMD surface created by the class updates the pore for each frame of the
@@ -247,7 +247,7 @@ frames from the trajectory.</p>
 
 <span class="k">with</span> <span class="n">HoleAnalysis</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="k">as</span> <span class="n">h2</span><span class="p">:</span>
     <span class="n">h2</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-    <span class="n">h2</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">&quot;hole_surface.vmd&quot;</span><span class="p">)</span>
+    <span class="n">h2</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"hole_surface.vmd"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>In VMD, load your trajectory and then in the tcl console
@@ -267,7 +267,7 @@ subsampling into VMD or create a subsampled trajectory.</p>
 analysis will be</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">HoleAnalysis</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="k">as</span> <span class="n">h2</span><span class="p">:</span>
     <span class="n">h2</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-    <span class="n">h2</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">&quot;hole_surface_subsampled.vmd&quot;</span><span class="p">)</span>
+    <span class="n">h2</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"hole_surface_subsampled.vmd"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The commands produce the file <code class="docutils literal notranslate"><span class="pre">hole_surface_subsampled.vmd</span></code> that can be
@@ -309,15 +309,15 @@ convenient if we want to visualize the system repeatedly.</p>
 file. If you already have a topology file such as a PSF, TPR, or PRMTOP file
 then skip this step. We write frame 0 as a PDB <code class="file docutils literal notranslate"><span class="pre">frame0.pdb</span></code> (which we
 will use as the topology in VMD):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;frame0.pdb&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"frame0.pdb"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Then write the actual trajectory in a convenient format such as TRR (or
 DCD). Note that we apply the same slicing (<code class="docutils literal notranslate"><span class="pre">start=1</span></code>, <code class="docutils literal notranslate"><span class="pre">stop=9</span></code>, <code class="docutils literal notranslate"><span class="pre">step=2</span></code>)
 to the trajectory itself and then use it as the value for the <code class="docutils literal notranslate"><span class="pre">frames</span></code>
-parameter of <a class="reference external" href="https://docs.mdanalysis.org/stable/documentation_pages/core/groups.html#MDAnalysis.core.groups.AtomGroup.write" title="(in MDAnalysis v2.9.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AtomGroup.write</span></code></a>
+parameter of <a class="reference external" href="https://docs.mdanalysis.org/stable/documentation_pages/core/groups.html#MDAnalysis.core.groups.AtomGroup.write" title="(in MDAnalysis v2.11.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AtomGroup.write</span></code></a>
 method:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;subsampled.trr&quot;</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">9</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"subsampled.trr"</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">9</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>This command creates the subsampled trajectory file <code class="file docutils literal notranslate"><span class="pre">subsampled.trr</span></code> in
