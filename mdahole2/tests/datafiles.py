@@ -4,13 +4,12 @@ __all__ = [
     "MULTIPDB_HOLE",
 ]
 
-from pkg_resources import resource_filename
+from importlib import resources
 
-PDB_HOLE = resource_filename(__name__,
-                             'data/1grm_single.pdb')
-MULTIPDB_HOLE = resource_filename(__name__,
-                                  'data/1grm_elNemo_mode7.pdb.bz2')
-DCD = resource_filename(__name__,
-                        'data/adk_dims.dcd')
+_data_ref = resources.files('mdahole2.tests') / 'data'
 
-del resource_filename
+PDB_HOLE = (_data_ref / '1grm_single.pdb').as_posix()
+MULTIPDB_HOLE = (_data_ref / '1grm_elNemo_mode7.pdb.bz2').as_posix()
+DCD = (_data_ref / 'adk_dims.dcd').as_posix()
+
+del resources

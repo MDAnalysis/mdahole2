@@ -12,6 +12,8 @@ __all__ = [
     "MDANALYSIS_LOGO",  # example file of MDAnalysis logo
 ]
 
-from pkg_resources import resource_filename
+from importlib import resources
 
-MDANALYSIS_LOGO = resource_filename(__name__, "mda.txt")
+_data_ref = resources.files("mdahole2.data")
+
+MDANALYSIS_LOGO = (_data_ref / "mda.txt").as_posix()
