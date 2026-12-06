@@ -80,7 +80,12 @@ def check_and_fix_long_filename(filename, tmpdir=os.path.curdir,
     2. returns a relative path (see :func:`os.path.relpath`) if that shortens
         the path sufficiently
     3. creates a symlink to `filename` (:func:`os.symlink`) in a safe temporary
-        directory and returns the path of the symlink.
+        directory and returns the path of the symlink. If the symlink cannot
+        be created (e.g. on Windows without the privilege to create symlinks)
+        `filename` is copied there instead.
+
+    Use :func:`is_temporary_file` to find out if a symlink or copy was made
+    that should be deleted after HOLE has run.
 
     Parameters
     ----------
@@ -132,13 +137,43 @@ def check_and_fix_long_filename(filename, tmpdir=os.path.curdir,
             newname = os.path.relpath(newname)
 
         if len(newname) <= max_length:
-            os.symlink(filename, newname)
-            msg = 'Using symlink: {} -> {}'
+            try:
+                os.symlink(filename, newname)
+                msg = 'Using symlink: {} -> {}'
+            except OSError:
+                # Windows only allows symlinks with admin rights or in
+                # Developer Mode (Issue #27)
+                shutil.copyfile(filename, newname)
+                msg = 'Could not create symlink, using a copy: {} -> {}'
             logger.debug(msg.format(filename, newname))
             return newname
 
     msg = 'Failed to shorten filename {}'
     raise RuntimeError(msg.format(filename))
+
+
+def is_temporary_file(fixed, filename):
+    """Check if :func:`check_and_fix_long_filename` made a temporary file.
+
+    Parameters
+    ----------
+    fixed : str
+        file name returned by :func:`check_and_fix_long_filename`
+    filename : str
+        file name that was passed to :func:`check_and_fix_long_filename`
+
+    Returns
+    -------
+    bool
+        ``True`` if `fixed` is a symlink to or a copy of `filename` that
+        should be deleted after use, ``False`` if it is `filename` itself
+    """
+    if os.path.islink(fixed):
+        return True
+    try:
+        return not os.path.samefile(fixed, filename)
+    except OSError:
+        return False
 
 
 def set_up_hole_input(pdbfile,

@@ -36,9 +36,9 @@ from collections import OrderedDict
 
 from MDAnalysis.analysis.base import AnalysisBase
 from MDAnalysis.lib import util
-from .utils import (check_and_fix_long_filename, write_simplerad2,
-                    set_up_hole_input, run_hole, collect_hole,
-                    create_vmd_surface)
+from .utils import (check_and_fix_long_filename, is_temporary_file,
+                    write_simplerad2, set_up_hole_input, run_hole,
+                    collect_hole, create_vmd_surface)
 from .templates import (vmd_script_array,
                         vmd_script_function, exe_err,
                         IGNORE_RESIDUES)
@@ -238,17 +238,21 @@ def hole(pdbfile,
     tmp_files = [outfile, sphpdb_file]
 
     short_filename = check_and_fix_long_filename(pdbfile, tmpdir=tmpdir)
-    if os.path.islink(short_filename):
+    if is_temporary_file(short_filename, pdbfile):
         tmp_files.append(short_filename)
 
     if dcd is not None:
-        dcd = check_and_fix_long_filename(dcd, tmpdir=tmpdir)
-        if os.path.islink(dcd):
-            tmp_files.append(dcd)
+        short_dcd = check_and_fix_long_filename(dcd, tmpdir=tmpdir)
+        if is_temporary_file(short_dcd, dcd):
+            tmp_files.append(short_dcd)
+        dcd = short_dcd
 
     if vdwradii_file is not None:
-        vdwradii_file = check_and_fix_long_filename(vdwradii_file,
-                                                    tmpdir=tmpdir)
+        short_vdwradii = check_and_fix_long_filename(vdwradii_file,
+                                                     tmpdir=tmpdir)
+        if is_temporary_file(short_vdwradii, vdwradii_file):
+            tmp_files.append(short_vdwradii)
+        vdwradii_file = short_vdwradii
     else:
         vdwradii_file = write_simplerad2()
         tmp_files.append(vdwradii_file)
@@ -531,7 +535,7 @@ class HoleAnalysis(AnalysisBase):
         if vdwradii_file is not None:
             self.vdwradii_file = check_and_fix_long_filename(vdwradii_file,
                                                              tmpdir=self.tmpdir)
-            if os.path.islink(self.vdwradii_file):
+            if is_temporary_file(self.vdwradii_file, vdwradii_file):
                 self.tmp_files.append(self.vdwradii_file)
         else:
             self.vdwradii_file = write_simplerad2()
