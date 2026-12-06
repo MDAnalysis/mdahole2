@@ -1,5 +1,5 @@
 The MDAnalysis *Code of Conduct* sets the rules for the behavior of
-every member in the MDAnalysis community so that everyone can
+every member in the MDAnalysis community, including in the mdahole2 community, so that everyone can
 experience a welcoming, supportive, and productive environment that is
 free from harassment. As a [NumFOCUS][NF] sponsored
 project, MDAnalysis follows the [NumFOCUS Code of Conduct][NF-conduct].
@@ -13,7 +13,7 @@ project, MDAnalysis follows the [NumFOCUS Code of Conduct][NF-conduct].
 - [Acknowledgment](#acknowledgment)
 
 ## MDANALYSIS CODE OF CONDUCT
-You can find the whole document here: https://numfocus.org/code-of-conduct.
+You can find the whole document here: [https://numfocus.org/code-of-conduct][NF-conduct].
 
 ### THE SHORT VERSION
 MDAnalysis and NumFOCUS are dedicated to providing a harassment-free community for everyone,
@@ -32,17 +32,17 @@ Thank you for helping make this a welcoming, friendly community for all.
 
 ### THE LONG VERSION
 You can find the long version of the Code of Conduct on the NumFOCUS website:
-https://numfocus.org/code-of-conduct.
+[https://numfocus.org/code-of-conduct][NF-conduct].
 
 ## HOW TO REPORT
 If you feel that the Code of Conduct has been violated, feel free to submit a report, by
-using the [NumFOCUS Code of Conduct Reporting Form](https://numfocus.typeform.com/to/ynjGdT?typeform-source=numfocus.org).
+using the [NumFOCUS Code of Conduct Reporting Form](https://forms.monday.com/forms/f130e8cddb99568fa86cf077b8912a60?r=use1).
 
 ### REPORTING AT MDANALYSIS EVENTS AND MEETUPS
 If you are attending an MDAnalysis event or meetup and wish to make a report that requires
 an appropriate immediate response, you may contact the ombudspersons (who will identify
 themselves at the event) or other event staff/meetup organizers. If you would prefer not to
-do that, please [submit a report](how-to-report) to NumFOCUS, but please note it may not be
+do that, please [submit a report](#how-to-report) to NumFOCUS, but please note it may not be
 possible for the [NumFOCUS Code of Conduct Working Group](#who-will-receive-your-report) to
 respond immediately. 
 
@@ -60,7 +60,7 @@ You can learn more about the current group members, as well as the reporting pro
 ### ENFORCEMENT
 Based on recommendations for next steps as determined by the NumFOCUS Code of Conduct Working Group,
 the MDAnalysis project will remain responsible for making the final decision and implementing any
-resulting actions. See the [MDanalysis team](https://www.mdanalysis.org/pages/team/#roles) page on
+resulting actions. See the [MDAnalysis team](https://www.mdanalysis.org/pages/team/#roles) page on
 the MDAnalysis website for a current list of the **MDAnalysis Code of Conduct Committee** members.
 
 Once a resolution has been agreed upon, but before it is enacted, the MDAnalysis Code of Conduct
