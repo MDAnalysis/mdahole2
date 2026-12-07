@@ -25,6 +25,7 @@ The rules for this file:
 
 ### Added
 - Support for Python 3.14 (issue #75)
+- Tested platforms Linux x86_64 and macOS arm64 (issue #72)
 
 ### Changed
 - Python 3.10 has now been dropped (minimum Python is 3.11) (issue #75)

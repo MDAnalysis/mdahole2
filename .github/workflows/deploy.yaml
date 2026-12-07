@@ -23,6 +23,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: testpypi_deploy
         uses: MDAnalysis/pypi-deployment@main
@@ -45,6 +47,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: pypi_deploy
         uses: MDAnalysis/pypi-deployment@main
