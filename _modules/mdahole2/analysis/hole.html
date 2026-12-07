@@ -21,7 +21,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mdahole2.analysis.hole &mdash; mdahole2 0.5.0+23.g77880cc documentation</title>
+  <title>mdahole2.analysis.hole &mdash; mdahole2 0.5.0+24.gb77dd45 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/site.css" />
 
@@ -29,7 +29,7 @@
     <link rel="shortcut icon" href="../../../_static/mdanalysis-logo.ico"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=5216d139"></script>
+      <script src="../../../_static/documentation_options.js?v=959ce1f7"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/js/versions.js"></script>
@@ -1178,6 +1178,9 @@
 
         <span class="n">order_parameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">)</span>
 
+        <span class="c1"># note: order parameters are indexed by absolute frame number and not</span>
+        <span class="c1"># sliced frame number, therefore use self._trajectory and not</span>
+        <span class="c1"># self._sliced_trajectory</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_trajectory</span><span class="p">):</span>
             <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'The number of order parameters (</span><span class="si">{}</span><span class="s1">) must match the '</span>
                    <span class="s1">'length of the trajectory (</span><span class="si">{}</span><span class="s1"> frames)'</span><span class="p">)</span>
@@ -1586,7 +1589,7 @@
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        0.5.0+23.g77880cc
+        0.5.0+24.gb77dd45
       <span class="fa fa-caret-down"></span>
     </span>
 
