@@ -1,7 +1,11 @@
 # Authors
 
-mdahole2 was created by Ian Kenney in 2022.
-
+The original `MDAnalysis.analysis.hole2` was written by Lily Wang in 2020 and
+had been part of MDAnalysis since release 1.0.0,
+https://docs.mdanalysis.org/2.6.1/documentation_pages/analysis/hole2.html.
+Ian Kenney created the `mdakithole2` MDAKit in 2022, based on the original code
+in MDAnalysis. Additional contributors to the original source code are listed
+below.
 
 All contributing authors are listed in this file below.
 The repository history at https://github.com/MDAnalysis/mdahole2
