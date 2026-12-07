@@ -21,7 +21,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mdahole2.analysis.hole &mdash; mdahole2 0.5.0+24.gb77dd45 documentation</title>
+  <title>mdahole2.analysis.hole &mdash; mdahole2 0.5.0+25.g63826aa documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/site.css" />
 
@@ -29,7 +29,7 @@
     <link rel="shortcut icon" href="../../../_static/mdanalysis-logo.ico"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=959ce1f7"></script>
+      <script src="../../../_static/documentation_options.js?v=ce579fd2"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/js/versions.js"></script>
@@ -151,9 +151,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.analysis.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisBase</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">check_and_fix_long_filename</span><span class="p">,</span> <span class="n">write_simplerad2</span><span class="p">,</span>
-                    <span class="n">set_up_hole_input</span><span class="p">,</span> <span class="n">run_hole</span><span class="p">,</span> <span class="n">collect_hole</span><span class="p">,</span>
-                    <span class="n">create_vmd_surface</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">check_and_fix_long_filename</span><span class="p">,</span> <span class="n">is_temporary_file</span><span class="p">,</span>
+                    <span class="n">write_simplerad2</span><span class="p">,</span> <span class="n">set_up_hole_input</span><span class="p">,</span> <span class="n">run_hole</span><span class="p">,</span>
+                    <span class="n">collect_hole</span><span class="p">,</span> <span class="n">create_vmd_surface</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.templates</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">vmd_script_array</span><span class="p">,</span>
                         <span class="n">vmd_script_function</span><span class="p">,</span> <span class="n">exe_err</span><span class="p">,</span>
                         <span class="n">IGNORE_RESIDUES</span><span class="p">)</span>
@@ -355,17 +355,21 @@
     <span class="n">tmp_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">outfile</span><span class="p">,</span> <span class="n">sphpdb_file</span><span class="p">]</span>
 
     <span class="n">short_filename</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">pdbfile</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">short_filename</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">is_temporary_file</span><span class="p">(</span><span class="n">short_filename</span><span class="p">,</span> <span class="n">pdbfile</span><span class="p">):</span>
         <span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">short_filename</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">dcd</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">dcd</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">dcd</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">dcd</span><span class="p">):</span>
-            <span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dcd</span><span class="p">)</span>
+        <span class="n">short_dcd</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">dcd</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_temporary_file</span><span class="p">(</span><span class="n">short_dcd</span><span class="p">,</span> <span class="n">dcd</span><span class="p">):</span>
+            <span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">short_dcd</span><span class="p">)</span>
+        <span class="n">dcd</span> <span class="o">=</span> <span class="n">short_dcd</span>
 
     <span class="k">if</span> <span class="n">vdwradii_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">vdwradii_file</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">vdwradii_file</span><span class="p">,</span>
-                                                    <span class="n">tmpdir</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">)</span>
+        <span class="n">short_vdwradii</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">vdwradii_file</span><span class="p">,</span>
+                                                     <span class="n">tmpdir</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_temporary_file</span><span class="p">(</span><span class="n">short_vdwradii</span><span class="p">,</span> <span class="n">vdwradii_file</span><span class="p">):</span>
+            <span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">short_vdwradii</span><span class="p">)</span>
+        <span class="n">vdwradii_file</span> <span class="o">=</span> <span class="n">short_vdwradii</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">vdwradii_file</span> <span class="o">=</span> <span class="n">write_simplerad2</span><span class="p">()</span>
         <span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vdwradii_file</span><span class="p">)</span>
@@ -651,7 +655,7 @@
         <span class="k">if</span> <span class="n">vdwradii_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">vdwradii_file</span> <span class="o">=</span> <span class="n">check_and_fix_long_filename</span><span class="p">(</span><span class="n">vdwradii_file</span><span class="p">,</span>
                                                              <span class="n">tmpdir</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tmpdir</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vdwradii_file</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">is_temporary_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vdwradii_file</span><span class="p">,</span> <span class="n">vdwradii_file</span><span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vdwradii_file</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">vdwradii_file</span> <span class="o">=</span> <span class="n">write_simplerad2</span><span class="p">()</span>
@@ -1589,7 +1593,7 @@
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        0.5.0+24.gb77dd45
+        0.5.0+25.g63826aa
       <span class="fa fa-caret-down"></span>
     </span>
 

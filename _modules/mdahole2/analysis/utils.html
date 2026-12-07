@@ -21,7 +21,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mdahole2.analysis.utils &mdash; mdahole2 0.5.0+24.gb77dd45 documentation</title>
+  <title>mdahole2.analysis.utils &mdash; mdahole2 0.5.0+25.g63826aa documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/site.css" />
 
@@ -29,7 +29,7 @@
     <link rel="shortcut icon" href="../../../_static/mdanalysis-logo.ico"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=959ce1f7"></script>
+      <script src="../../../_static/documentation_options.js?v=ce579fd2"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/js/versions.js"></script>
@@ -200,7 +200,12 @@
 <span class="sd">    2. returns a relative path (see :func:`os.path.relpath`) if that shortens</span>
 <span class="sd">        the path sufficiently</span>
 <span class="sd">    3. creates a symlink to `filename` (:func:`os.symlink`) in a safe temporary</span>
-<span class="sd">        directory and returns the path of the symlink.</span>
+<span class="sd">        directory and returns the path of the symlink. If the symlink cannot</span>
+<span class="sd">        be created (e.g. on Windows without the privilege to create symlinks)</span>
+<span class="sd">        `filename` is copied there instead.</span>
+
+<span class="sd">    Use :func:`is_temporary_file` to find out if a symlink or copy was made</span>
+<span class="sd">    that should be deleted after HOLE has run.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -252,13 +257,46 @@
             <span class="n">newname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">newname</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">newname</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">max_length</span><span class="p">:</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">symlink</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">newname</span><span class="p">)</span>
-            <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Using symlink: </span><span class="si">{}</span><span class="s1"> -&gt; </span><span class="si">{}</span><span class="s1">'</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">symlink</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">newname</span><span class="p">)</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Using symlink: </span><span class="si">{}</span><span class="s1"> -&gt; </span><span class="si">{}</span><span class="s1">'</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="c1"># Windows only allows symlinks with admin rights or in</span>
+                <span class="c1"># Developer Mode (Issue #27)</span>
+                <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">newname</span><span class="p">)</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Could not create symlink, using a copy: </span><span class="si">{}</span><span class="s1"> -&gt; </span><span class="si">{}</span><span class="s1">'</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">newname</span><span class="p">))</span>
             <span class="k">return</span> <span class="n">newname</span>
 
     <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Failed to shorten filename </span><span class="si">{}</span><span class="s1">'</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filename</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="is_temporary_file">
+<a class="viewcode-back" href="../../../api.html#mdahole2.analysis.utils.is_temporary_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_temporary_file</span><span class="p">(</span><span class="n">fixed</span><span class="p">,</span> <span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check if :func:`check_and_fix_long_filename` made a temporary file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fixed : str</span>
+<span class="sd">        file name returned by :func:`check_and_fix_long_filename`</span>
+<span class="sd">    filename : str</span>
+<span class="sd">        file name that was passed to :func:`check_and_fix_long_filename`</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        ``True`` if `fixed` is a symlink to or a copy of `filename` that</span>
+<span class="sd">        should be deleted after use, ``False`` if it is `filename` itself</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">fixed</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">samefile</span><span class="p">(</span><span class="n">fixed</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
 
 
 
@@ -713,7 +751,7 @@
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        0.5.0+24.gb77dd45
+        0.5.0+25.g63826aa
       <span class="fa fa-caret-down"></span>
     </span>
 
