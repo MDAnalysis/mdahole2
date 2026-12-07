@@ -22,7 +22,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Usage &mdash; mdahole2 0.5.0+25.g63826aa documentation</title>
+  <title>Usage &mdash; mdahole2 0.5.0+26.g481176d documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/site.css" />
 
@@ -30,7 +30,7 @@
     <link rel="shortcut icon" href="_static/mdanalysis-logo.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ce579fd2"></script>
+      <script src="_static/documentation_options.js?v=d53635c1"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/versions.js"></script>
@@ -88,7 +88,10 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Usage</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#finding-your-hole-executable">Finding your hole executable</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#using-hole-on-a-pdb-file">Using HOLE on a PDB file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#using-hole-on-a-trajectory">Using HOLE on a trajectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-hole-on-a-trajectory">Using HOLE on a trajectory</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#running-in-parallel">Running in parallel</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#using-hole-with-vmd">Using HOLE with VMD</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#analyzing-a-full-trajectory">Analyzing a full trajectory</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#creating-subsampled-hole-surface">Creating subsampled HOLE surface</a></li>
@@ -237,6 +240,25 @@ temporary files when you are finished with the context manager:</p>
     <span class="n">h2</span><span class="o">.</span><span class="n">create_vmd_surface</span><span class="p">()</span>
 </pre></div>
 </div>
+<section id="running-in-parallel">
+<h3>Running in parallel<a class="headerlink" href="#running-in-parallel" title="Link to this heading"></a></h3>
+<p>HOLE analyses every frame on its own, so the frames of a trajectory can be
+shared between several workers. Choose a <code class="docutils literal notranslate"><span class="pre">backend</span></code> and the number of
+workers with <code class="docutils literal notranslate"><span class="pre">n_workers</span></code> when calling <code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ha</span> <span class="o">=</span> <span class="n">HoleAnalysis</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="n">ha</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">backend</span><span class="o">=</span><span class="s1">'multiprocessing'</span><span class="p">,</span> <span class="n">n_workers</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">'dask'</span></code> backend is also supported if <code class="xref py py-mod docutils literal notranslate"><span class="pre">dask</span></code> is installed. The
+results are the same as for a serial run.</p>
+<p>Each worker runs one HOLE process at a time. HOLE uses a single CPU core, so
+there is little gain from using more workers than the number of physical
+cores. Starting the workers takes a few seconds, so running in parallel pays
+off most for trajectories with many frames.</p>
+<p>On Windows and macOS, new processes are started by importing your script
+again, so the code that runs the analysis must be protected by an
+<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">'__main__':</span></code> block when run as a script.</p>
+</section>
 </section>
 <section id="using-hole-with-vmd">
 <h2>Using HOLE with VMD<a class="headerlink" href="#using-hole-with-vmd" title="Link to this heading"></a></h2>
@@ -420,7 +442,7 @@ selecting <span class="guilabel">Delete</span>.</p>
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        0.5.0+25.g63826aa
+        0.5.0+26.g481176d
       <span class="fa fa-caret-down"></span>
     </span>
 

@@ -21,7 +21,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mdahole2.analysis.hole &mdash; mdahole2 0.5.0+25.g63826aa documentation</title>
+  <title>mdahole2.analysis.hole &mdash; mdahole2 0.5.0+26.g481176d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/site.css" />
 
@@ -29,7 +29,7 @@
     <link rel="shortcut icon" href="../../../_static/mdanalysis-logo.ico"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=ce579fd2"></script>
+      <script src="../../../_static/documentation_options.js?v=d53635c1"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/js/versions.js"></script>
@@ -140,16 +140,16 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.analysis.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.analysis.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultsGroup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">util</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">check_and_fix_long_filename</span><span class="p">,</span> <span class="n">is_temporary_file</span><span class="p">,</span>
                     <span class="n">write_simplerad2</span><span class="p">,</span> <span class="n">set_up_hole_input</span><span class="p">,</span> <span class="n">run_hole</span><span class="p">,</span>
@@ -424,6 +424,13 @@
 <span class="sd">            h2.run()</span>
 <span class="sd">            h2.create_vmd_surface()</span>
 
+<span class="sd">    Each frame is analysed independently, so the analysis can be run in</span>
+<span class="sd">    parallel over frames with the ``'multiprocessing'`` or ``'dask'``</span>
+<span class="sd">    backends of :meth:`MDAnalysis.analysis.base.AnalysisBase.run`::</span>
+
+<span class="sd">        h2 = hole2.HoleAnalysis(u, executable='~/hole2/exe/hole')</span>
+<span class="sd">        h2.run(backend='multiprocessing', n_workers=4)</span>
+
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    universe : Universe or AtomGroup</span>
@@ -575,6 +582,17 @@
 
     <span class="n">_guess_cpoint</span> <span class="o">=</span> <span class="kc">False</span>
 
+    <span class="c1"># each frame is written to its own PDB file and analysed by a</span>
+    <span class="c1"># separate HOLE process, so frames can be split between workers</span>
+    <span class="n">_analysis_algorithm_is_parallelizable</span> <span class="o">=</span> <span class="kc">True</span>
+
+<div class="viewcode-block" id="HoleAnalysis.get_supported_backends">
+<a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.get_supported_backends">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_supported_backends</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s1">'serial'</span><span class="p">,</span> <span class="s1">'multiprocessing'</span><span class="p">,</span> <span class="s1">'dask'</span><span class="p">)</span></div>
+
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">universe</span><span class="p">,</span>
                  <span class="n">select</span><span class="o">=</span><span class="s1">'protein'</span><span class="p">,</span>
                  <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -674,7 +692,9 @@
 <div class="viewcode-block" id="HoleAnalysis.run">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-            <span class="n">random_seed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+            <span class="n">random_seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_workers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_parts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">unsupported_backend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">progressbar_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Perform the calculation.</span>
 
 <span class="sd">        Parameters</span>
@@ -697,10 +717,45 @@
 <span class="sd">            :program:`hole` will use the time of the day.</span>
 <span class="sd">            For reproducible runs (e.g., for testing) set ``random_seed``</span>
 <span class="sd">            to an integer.</span>
+<span class="sd">            With a parallel ``backend``, a seed based on the time of day is</span>
+<span class="sd">            set here instead, because :program:`hole` gets its seed through</span>
+<span class="sd">            a temporary file in the working directory that the workers</span>
+<span class="sd">            would otherwise share.</span>
+
+<span class="sd">        frames : array_like, optional</span>
+<span class="sd">            array of integers or booleans to slice trajectory; ``frames``</span>
+<span class="sd">            can only be used *instead* of ``start``, ``stop``, and ``step``</span>
+
+<span class="sd">        n_workers : int, optional</span>
+<span class="sd">            number of workers to run the analysis with; only used with a</span>
+<span class="sd">            parallel ``backend``</span>
+
+<span class="sd">        n_parts : int, optional</span>
+<span class="sd">            number of parts to split the frames into; defaults to</span>
+<span class="sd">            ``n_workers``</span>
+
+<span class="sd">        backend : str, optional</span>
+<span class="sd">            ``'serial'`` (the default), ``'multiprocessing'`` or ``'dask'``</span>
+<span class="sd">            (requires the :mod:`dask` package)</span>
+
+<span class="sd">        unsupported_backend : bool, optional</span>
+<span class="sd">            allow a custom backend object that is not one of the supported</span>
+<span class="sd">            backends</span>
+
+<span class="sd">        progressbar_kwargs : dict, optional</span>
+<span class="sd">            keywords for :class:`MDAnalysis.lib.log.ProgressBar`</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">random_seed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">backend</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s1">'serial'</span><span class="p">):</span>
+            <span class="c1"># on Linux and macOS, hole seeds itself by running</span>
+            <span class="c1"># `date +%d%H%M%S &gt; sr_gseed_tempfile` in the working directory;</span>
+            <span class="c1"># hole processes running at the same time break each other's file</span>
+            <span class="n">random_seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1">%H%M%S'</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">random_seed</span> <span class="o">=</span> <span class="n">random_seed</span>
-        <span class="k">return</span> <span class="nb">super</span><span class="p">(</span><span class="n">HoleAnalysis</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">,</span>
-                                             <span class="n">step</span><span class="o">=</span><span class="n">step</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">(</span><span class="n">HoleAnalysis</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+            <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="n">step</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">,</span>
+            <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">n_workers</span><span class="o">=</span><span class="n">n_workers</span><span class="p">,</span> <span class="n">n_parts</span><span class="o">=</span><span class="n">n_parts</span><span class="p">,</span>
+            <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">unsupported_backend</span><span class="o">=</span><span class="n">unsupported_backend</span><span class="p">,</span>
+            <span class="n">progressbar_kwargs</span><span class="o">=</span><span class="n">progressbar_kwargs</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
@@ -815,6 +870,36 @@
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="n">msg</span> <span class="o">=</span> <span class="s1">'No profile found in HOLE output. Output level: </span><span class="si">{}</span><span class="s1">'</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_level</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_aggregator</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ResultsGroup</span><span class="p">(</span><span class="n">lookup</span><span class="o">=</span><span class="p">{</span>
+            <span class="s1">'sphpdbs'</span><span class="p">:</span> <span class="n">ResultsGroup</span><span class="o">.</span><span class="n">ndarray_hstack</span><span class="p">,</span>
+            <span class="s1">'outfiles'</span><span class="p">:</span> <span class="n">ResultsGroup</span><span class="o">.</span><span class="n">ndarray_hstack</span><span class="p">,</span>
+            <span class="s1">'profiles'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_merge_profiles</span><span class="p">})</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_merge_profiles</span><span class="p">(</span><span class="n">profiles</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Merge the per-worker profile dictionaries, keeping frame order."""</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profiles</span><span class="p">:</span>
+            <span class="n">merged</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">merged</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_conclude</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Register the files written by parallel workers for deletion.</span>
+
+<span class="sd">        :meth:`_single_frame` adds its files to :attr:`tmp_files`, but a</span>
+<span class="sd">        parallel worker does so on its own copy of the analysis, which is</span>
+<span class="sd">        discarded at the end of the run.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">sphpdb</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">outfiles</span><span class="p">,</span>
+                                   <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sphpdbs</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">sphpdb</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">f</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+            <span class="n">old</span> <span class="o">=</span> <span class="n">sphpdb</span> <span class="o">+</span> <span class="s1">'.old'</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">old</span><span class="p">)</span> <span class="ow">and</span> <span class="n">old</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">tmp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
 
 <div class="viewcode-block" id="HoleAnalysis.create_vmd_surface">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.create_vmd_surface">[docs]</a>
@@ -986,6 +1071,7 @@
             <span class="n">frames</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">asiterable</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
             <span class="n">colormap</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">colormaps</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="n">cmap</span><span class="p">)</span>
             <span class="n">norm</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">frames</span><span class="p">),</span>
                                                <span class="n">vmax</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">frames</span><span class="p">))</span>
@@ -1047,6 +1133,7 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profiles"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No profiles available. Try calling run()'</span><span class="p">)</span>
 
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
         <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 
@@ -1113,6 +1200,7 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profiles"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No profiles available. Try calling run()'</span><span class="p">)</span>
 
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.mplot3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes3D</span>
 
         <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1256,6 +1344,7 @@
         <span class="n">op_profiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">over_order_parameters</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">,</span>
                                                  <span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">)</span>
 
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
         <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 
@@ -1457,6 +1546,7 @@
         <span class="n">mean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="n">binned</span><span class="p">)))</span>
         <span class="n">midpoints</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">bins</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
         <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">n_std</span><span class="p">:</span>
             <span class="n">std</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">,</span> <span class="n">binned</span><span class="p">)))</span>
@@ -1525,6 +1615,7 @@
         <span class="n">op_profiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">over_order_parameters</span><span class="p">(</span><span class="n">order_parameters</span><span class="p">,</span>
                                                  <span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">)</span>
 
+        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.mplot3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes3D</span>
 
         <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1593,7 +1684,7 @@
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        0.5.0+25.g63826aa
+        0.5.0+26.g481176d
       <span class="fa fa-caret-down"></span>
     </span>
 
