@@ -22,7 +22,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Getting Started &mdash; mdahole2  documentation</title>
+  <title>Getting Started &mdash; mdahole2 0.5.0+22.g8f2f223 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/site.css" />
 
@@ -30,7 +30,7 @@
     <link rel="shortcut icon" href="_static/mdanalysis-logo.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/documentation_options.js?v=44d4958a"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/js/versions.js"></script>
@@ -64,6 +64,10 @@
   
   
   
+    <div class="version">
+      0.5
+    </div>
+  
 
 
 
@@ -81,9 +85,8 @@
         <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#documentation">Documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#from-conda">From conda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#from-conda-forge">From conda-forge</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#from-pip">From pip</a></li>
 </ul>
 </li>
@@ -123,23 +126,28 @@
              
   <section id="getting-started">
 <h1>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
-<p>This page details how to get started with <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code>.
-Note that <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> is currently only supported on Linux or macOS.</p>
-<section id="documentation">
-<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading"></a></h2>
-<p>Documentation is hosted on <a class="reference external" href="https://www.mdanalysis.org/mdahole2/">GitHub Pages</a>.</p>
-</section>
+<p>This page details how to get started with <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code>, an MDAnalysis MDAKit
+that uses the <a class="reference external" href="http://www.holeprogram.org">HOLE</a> program to calculate pore profiles from single frames
+and whole trajectories.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> package requires the <code class="docutils literal notranslate"><span class="pre">hole2</span></code> executable to be installed.
+See <a class="reference internal" href="#installing-hole2"><span class="std std-ref">Installing hole2</span></a> for details.</p>
+<p>On Linux and macOS, the <em>hole2</em> package can be installed using <code class="docutils literal notranslate"><span class="pre">mamba</span></code> or <code class="docutils literal notranslate"><span class="pre">conda</span></code>.
+On Windows, the <em>hole2</em> executable can be built from source from the
+<a class="reference external" href="https://github.com/osmart/hole2">HOLE source repository</a>.</p>
+</div>
 <section id="installation">
 <h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> can be installed in several ways:</p>
-<section id="from-conda">
-<h3>From conda<a class="headerlink" href="#from-conda" title="Link to this heading"></a></h3>
-<p>The recommended way to install <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> is through conda:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>mdahole2
+<section id="from-conda-forge">
+<h3>From conda-forge<a class="headerlink" href="#from-conda-forge" title="Link to this heading"></a></h3>
+<p>The recommended way to install <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> is through conda-forge:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>mdahole2
 </pre></div>
 </div>
 <p>If you already have <code class="docutils literal notranslate"><span class="pre">hole2</span></code> installed and want to use that version, you can install <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> without the <code class="docutils literal notranslate"><span class="pre">hole2</span></code> dependency:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>mdahole2-base
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>mdahole2-base
 </pre></div>
 </div>
 </section>
@@ -163,9 +171,9 @@ Note that <code class="docutils literal notranslate"><span class="pre">mdahole2<
 </div>
 <p>To build <code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> from source, we highly recommend using virtual environments, preferably with <a class="reference external" href="https://docs.conda.io/en/latest/">Anaconda</a>.</p>
 <p>With conda:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>mdahole2
-conda<span class="w"> </span>activate<span class="w"> </span>mdahole2
-conda<span class="w"> </span>env<span class="w"> </span>update<span class="w"> </span>--name<span class="w"> </span>mdahole2<span class="w"> </span>--file<span class="w"> </span>devtools/conda-envs/test_env.yaml<span class="w"> </span>--file<span class="w"> </span>docs/requirements.yaml
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>mdahole2
+mamba<span class="w"> </span>activate<span class="w"> </span>mdahole2
+mamba<span class="w"> </span>env<span class="w"> </span>update<span class="w"> </span>--name<span class="w"> </span>mdahole2<span class="w"> </span>--file<span class="w"> </span>devtools/conda-envs/test_env.yaml<span class="w"> </span>--file<span class="w"> </span>docs/requirements.yaml
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </pre></div>
 </div>
@@ -179,7 +187,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </div>
 </section>
 <section id="installing-hole2">
-<h2>Installing hole2<a class="headerlink" href="#installing-hole2" title="Link to this heading"></a></h2>
+<span id="id1"></span><h2>Installing hole2<a class="headerlink" href="#installing-hole2" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mdahole2</span></code> requires the <code class="docutils literal notranslate"><span class="pre">hole2</span></code> executable to be installed.</p>
 <p>This is most easily done using <code class="docutils literal notranslate"><span class="pre">conda</span></code>, <code class="docutils literal notranslate"><span class="pre">mamba</span></code>, or a similar
 package manager. For example, to install <code class="docutils literal notranslate"><span class="pre">hole2</span></code> using <code class="docutils literal notranslate"><span class="pre">mamba</span></code>:</p>
@@ -201,7 +209,7 @@ package manager. For example, to install <code class="docutils literal notransla
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, Ian Kenney. Project structure based on the MDAnalysis Cookiecutter version 0.1.</p>
+    <p>&#169; Copyright 2022-2026, mdahole2 team. Project structure based on the MDAnalysis Cookiecutter.</p>
   </div>
 
   
@@ -228,7 +236,7 @@ package manager. For example, to install <code class="docutils literal notransla
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        
+        0.5.0+22.g8f2f223
       <span class="fa fa-caret-down"></span>
     </span>
 
