@@ -21,8 +21,11 @@ The rules for this file:
 ### Authors
 - RubenChM
 - aminkvh
+- orbeckst
 
 ### Added
+- Support for Python 3.14 (issue #75)
+- Tested platforms Linux x86_64 and macOS arm64 (issue #72)
 - `HoleAnalysis` can be run in parallel over frames with the
   `multiprocessing` and `dask` backends (Issue #60)
 - `HoleAnalysis.run()` accepts the `frames`, `n_workers`, `n_parts`,
@@ -33,7 +36,8 @@ The rules for this file:
   the working directory that parallel HOLE processes would share
 
 ### Changed
-- Removed deprecated `util.which` function
+- Python 3.10 has now been dropped (minimum Python is 3.11) (issue #75)
+- Removed deprecated `util.which` function (PR #67)
 - Update CoC (Issue #66)
 - MDAnalysis >= 2.8.0 is now required
 - matplotlib is only imported when plotting, which makes importing
@@ -41,7 +45,9 @@ The rules for this file:
 
 ### Fixed
 - Replaced `pkg_resources`, which was removed in setuptools 81, with
-  `importlib.resources` to locate data files
+  `importlib.resources` to locate data files (PR #71)
+- Packaging: use SPDX license expression (requires setuptools >= 77),
+  include all subpackages and data files explicitly (issue #76)
 
 ## [0.5.0] -- 2024-11-22
 
