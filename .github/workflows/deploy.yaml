@@ -8,50 +8,217 @@ on:
     types:
       - published
 
+concurrency:
+  group: "${{ github.ref }}-${{ github.head_ref }}-${{ github.workflow }}"
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -l {0}
+
 jobs:
-  testpypi_push:
+  build:
+    name: Build package
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.extract-version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # full history and tags are needed for versioningit
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+
+      - name: Build package (binary wheel and source distribution package)
+        run: |
+          python -m build
+
+      - name: Check package
+        run: |
+          twine check dist/*
+
+      - name: Extract package version
+        id: extract-version
+        run: |
+          WHEEL_FILE=$(ls dist/*.whl)
+          # wheel file name format: mdahole2-VERSION-py3-none-any.whl
+          VERSION=$(basename "$WHEEL_FILE" | sed -n 's/mdahole2-\([^-]*\)-.*/\1/p')
+          if [ -z "$VERSION" ]; then
+            echo "Could not get the version from $WHEEL_FILE"
+            exit 1
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Extracted version: $VERSION"
+
+      - name: Upload dist files
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-files
+          path: dist/
+          retention-days: 1
+
+  test-pytest:
+    name: Run tests
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      # the tests need the hole executable, which is only available
+      # from conda-forge (hole2 package)
+      - name: Install conda dependencies
+        uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-name: mdahole2-deploy
+          create-args: >-
+            -c conda-forge
+            python=3.14
+            pip
+            hole2
+
+      - name: Download dist files
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-files
+          path: dist/
+
+      - name: Install package with test dependencies
+        run: |
+          WHEEL_FILE=$(ls dist/*.whl)
+          python -m pip install "$WHEEL_FILE"[test]
+
+      - name: Test import
+        run: |
+          python -c "import mdahole2; print(f'Package {mdahole2.__version__} imported successfully')"
+
+      - name: Run tests
+        run: |
+          pytest -n auto --verbose --pyargs mdahole2
+
+  deploy-testpypi:
+    name: Deploy to TestPyPI
+    runs-on: ubuntu-latest
+    needs: [build, test-pytest]
+    if: |
+      github.repository == 'MDAnalysis/mdahole2' &&
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/'))
     environment:
       name: deploy
       url: https://test.pypi.org/p/mdahole2
     permissions:
-      id-token: write
+      id-token: write  # IMPORTANT: mandatory for trusted publishing
+    steps:
+      - name: Download dist files
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-files
+          path: dist/
+
+      - name: Publish to TestPyPI
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  deploy-pypi:
+    name: Deploy to PyPI
+    runs-on: ubuntu-latest
+    needs: [build, test-pytest]
     if: |
       github.repository == 'MDAnalysis/mdahole2' &&
-      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/'))
-    name: Build, upload and test pure Python wheels to TestPyPi
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: testpypi_deploy
-        uses: MDAnalysis/pypi-deployment@main
-        with:
-          test_submission: true
-          tests: false
-          package_name: 'mdahole2'
-
-  pypi_push:
+      (github.event_name == 'release' && github.event.action == 'published')
     environment:
       name: deploy
       url: https://pypi.org/p/mdahole2
     permissions:
-      id-token: write
+      id-token: write  # IMPORTANT: mandatory for trusted publishing
+    steps:
+      - name: Download dist files
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-files
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+
+  test-deployed-testpypi:
+    name: Test deployed package (TestPyPI)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    needs: [build, deploy-testpypi]
+    if: |
+      github.repository == 'MDAnalysis/mdahole2' &&
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/'))
+    steps:
+      - name: Install conda dependencies
+        uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-name: mdahole2-deploy
+          create-args: >-
+            -c conda-forge
+            python=3.14
+            pip
+            hole2
+
+      - name: Wait for version to be available on TestPyPI (30 seconds)
+        run: sleep 30
+
+      - name: Install from TestPyPI
+        run: |
+          python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ "mdahole2[test]==${{ needs.build.outputs.version }}"
+
+      - name: Test import
+        run: |
+          python -c "import mdahole2; print(f'Package {mdahole2.__version__} imported successfully from TestPyPI')"
+
+      - name: Run tests
+        run: |
+          pytest -n auto --verbose --pyargs mdahole2
+
+  test-deployed-pypi:
+    name: Test deployed package (PyPI)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    needs: [build, deploy-pypi]
     if: |
       github.repository == 'MDAnalysis/mdahole2' &&
       (github.event_name == 'release' && github.event.action == 'published')
-    name: Build, upload and test pure Python wheels to PyPi
-    runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v7
+      - name: Install conda dependencies
+        uses: mamba-org/setup-micromamba@v3
         with:
-          fetch-depth: 0
+          environment-name: mdahole2-deploy
+          create-args: >-
+            -c conda-forge
+            python=3.14
+            pip
+            hole2
 
-      - name: pypi_deploy
-        uses: MDAnalysis/pypi-deployment@main
-        with:
-          tests: false
-          package_name: 'mdahole2'
+      - name: Wait for version to be available on PyPI (30 seconds)
+        run: sleep 30
+
+      - name: Install from PyPI
+        run: |
+          python -m pip install "mdahole2[test]==${{ needs.build.outputs.version }}"
+
+      - name: Test import
+        run: |
+          python -c "import mdahole2; print(f'Package {mdahole2.__version__} imported successfully from PyPI')"
+
+      - name: Run tests
+        run: |
+          pytest -n auto --verbose --pyargs mdahole2
