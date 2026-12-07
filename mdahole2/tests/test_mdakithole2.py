@@ -550,6 +550,90 @@ class TestHoleAnalysis(BaseTestHole):
             with hole2.HoleAnalysis(universe_none_filename) as h:
                 h.run()
 
+    def test_frames(self, universe, hole, tmpdir):
+        with tmpdir.as_cwd():
+            h = hole2.HoleAnalysis(universe)
+            h.run(frames=[self.start, self.stop - 1],
+                  random_seed=self.random_seed)
+        assert_equal(list(h.frames), [self.start, self.stop - 1],
+                     err_msg="frames keyword not passed to run()")
+        for frame, profile in hole.results.profiles.items():
+            assert_equal(h.results.profiles[frame], profile,
+                         err_msg="wrong profile with frames keyword")
+
+
+class TestHoleAnalysisParallel(BaseTestHole):
+
+    @pytest.fixture(params=['multiprocessing', 'dask'])
+    def backend(self, request):
+        if request.param == 'dask':
+            pytest.importorskip('dask')
+        return request.param
+
+    @pytest.fixture()
+    def hole_parallel(self, universe, tmpdir, backend):
+        with tmpdir.as_cwd():
+            h = hole2.HoleAnalysis(universe)
+            h.run(start=self.start, stop=self.stop,
+                  random_seed=self.random_seed,
+                  backend=backend, n_workers=2)
+        return h
+
+    def test_parallelizable(self, universe, tmpdir):
+        with tmpdir.as_cwd():
+            with hole2.HoleAnalysis(universe) as h:
+                assert h.parallelizable
+                assert set(h.get_supported_backends()) == {
+                    'serial', 'multiprocessing', 'dask'}
+
+    def test_same_as_serial(self, hole, hole_parallel):
+        assert_equal(list(hole_parallel.frames), list(hole.frames),
+                     err_msg="parallel run analysed different frames")
+        assert_equal(list(hole_parallel.results.profiles),
+                     list(hole.results.profiles),
+                     err_msg="profiles not merged in frame order")
+        for frame, profile in hole.results.profiles.items():
+            assert_equal(hole_parallel.results.profiles[frame], profile,
+                         err_msg="parallel profile differs from serial")
+        assert_equal(hole_parallel.results.sphpdbs, hole.results.sphpdbs)
+        assert_equal(hole_parallel.results.outfiles, hole.results.outfiles)
+
+    def test_more_workers_than_frames(self, hole, universe, tmpdir):
+        with tmpdir.as_cwd():
+            h = hole2.HoleAnalysis(universe)
+            h.run(start=self.start, stop=self.stop,
+                  random_seed=self.random_seed,
+                  backend='multiprocessing', n_workers=4, n_parts=4)
+        assert_equal(list(h.frames), list(hole.frames))
+        assert_equal(list(h.results.profiles), list(hole.results.profiles))
+        assert_equal(h.results.sphpdbs, hole.results.sphpdbs)
+
+    def test_random_seed_set(self, universe, tmpdir, backend):
+        # without a seed, hole on Linux/macOS seeds itself through a
+        # temporary file that parallel hole processes would share
+        with tmpdir.as_cwd():
+            h = hole2.HoleAnalysis(universe, write_input_files=True)
+            h.run(start=self.start, stop=self.stop,
+                  backend=backend, n_workers=2)
+            inputs = glob.glob('hole*.inp')
+            assert len(inputs) == self.stop - self.start
+            for inp in inputs:
+                with open(inp) as f:
+                    assert 'RASEED' in f.read(), f"no seed in {inp}"
+        assert h.random_seed is not None
+
+    def test_context_manager(self, universe, tmpdir, backend):
+        with tmpdir.as_cwd():
+            with hole2.HoleAnalysis(universe) as h:
+                h.run(backend=backend, n_workers=2)
+                h.run(backend=backend, n_workers=2)  # for *.old files
+                h.create_vmd_surface(filename='hole.vmd')
+
+        for pattern in ['*.sph', '*.out', 'simple2.rad', '*.pdb', '*.old']:
+            files = glob.glob(str(tmpdir.join(pattern)))
+            assert len(files) == 0, f"temporary files left: {files}"
+        assert len(glob.glob(str(tmpdir.join('hole.vmd')))) == 1
+
 
 class TestHoleAnalysisLong(BaseTestHole):
 

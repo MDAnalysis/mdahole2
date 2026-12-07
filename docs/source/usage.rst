@@ -121,6 +121,29 @@ temporary files when you are finished with the context manager::
         h2.create_vmd_surface()
 
 
+Running in parallel
+~~~~~~~~~~~~~~~~~~~
+
+HOLE analyses every frame on its own, so the frames of a trajectory can be
+shared between several workers. Choose a ``backend`` and the number of
+workers with ``n_workers`` when calling :meth:`~HoleAnalysis.run`::
+
+    ha = HoleAnalysis(u)
+    ha.run(backend='multiprocessing', n_workers=4)
+
+The ``'dask'`` backend is also supported if :mod:`dask` is installed. The
+results are the same as for a serial run.
+
+Each worker runs one HOLE process at a time. HOLE uses a single CPU core, so
+there is little gain from using more workers than the number of physical
+cores. Starting the workers takes a few seconds, so running in parallel pays
+off most for trajectories with many frames.
+
+On Windows and macOS, new processes are started by importing your script
+again, so the code that runs the analysis must be protected by an
+``if __name__ == '__main__':`` block when run as a script.
+
+
 Using HOLE with VMD
 -------------------
 
