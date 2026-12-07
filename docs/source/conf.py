@@ -19,21 +19,23 @@ sys.path.insert(0, os.path.abspath('../..'))
 
 
 from collections import OrderedDict
+import datetime
 import mdahole2
 # -- Project information -----------------------------------------------------
 
 project = 'mdahole2'
 copyright = (
-    "2022, Ian Kenney. "
+    f"2022-{datetime.date.today().year}, mdahole2 team. "
     "Project structure based on the "
-    "MDAnalysis Cookiecutter version 0.1"
+    "MDAnalysis Cookiecutter"
 )
-author = 'Ian Kenney'
+author = 'mdahole2 team'
 
-# The short X.Y version
-version = ''
 # The full version, including alpha/beta/rc tags
-release = ''
+release = mdahole2.__version__
+# The short X.Y version
+version = mdahole2.__version__.split('.')[:2]
+version = '.'.join(version)
 
 
 # -- General configuration ---------------------------------------------------

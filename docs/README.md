@@ -1,11 +1,17 @@
 # Compiling mdahole2's Documentation
 
-The docs for this project are built with [Sphinx](http://www.sphinx-doc.org/en/master/).
-To compile the docs, first ensure that Sphinx and the ReadTheDocs theme are installed.
-
+The docs for this project are built with [Sphinx](https://www.sphinx-doc.org/)
+using the [MDAnalysis Sphinx theme](https://github.com/MDAnalysis/mdanalysis-sphinx-theme).
+To compile the docs, first install the documentation dependencies, either with conda
 
 ```bash
-conda install sphinx sphinx_rtd_theme 
+conda env update --name mdahole2 --file docs/requirements.yaml
+```
+
+or with pip
+
+```bash
+pip install -e ".[doc]"
 ```
 
 
@@ -18,7 +24,12 @@ The compiled docs will be in the `_build` directory and can be viewed by opening
 be inside a directory called `html/` depending on what version of Sphinx is installed).
 
 
-A configuration file for [Read The Docs](https://readthedocs.org/) (readthedocs.yaml) is included in the top level of the repository. To use Read the Docs to host your documentation, go to https://readthedocs.org/ and connect this repository. You may need to change your default branch to `main` under Advanced Settings for the project.
+The documentation is published to https://www.mdanalysis.org/mdahole2/ by the
+`docs` GitHub Actions workflow. Pull requests are built on
+[Read the Docs](https://readthedocs.org/) with the configuration in
+`readthedocs.yaml` in the top level of the repository.
 
-If you would like to use Read The Docs with `autodoc` (included automatically) and your package has dependencies, you will need to include those dependencies in your documentation yaml file (`docs/requirements.yaml`).
+Read the Docs uses the conda environment in `docs/requirements.yaml`, so any
+additional dependencies needed to build the docs (e.g. for `autodoc`) must be
+added there.
 
