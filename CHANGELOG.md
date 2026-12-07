@@ -52,6 +52,8 @@ The rules for this file:
   `importlib.resources` to locate data files (PR #71)
 - Packaging: use SPDX license expression (requires setuptools >= 77),
   include all subpackages and data files explicitly (issue #76)
+- CI: set the duecredit citation style so duecredit no longer
+  errors at the end of the tests (issue #78)
 
 ## [0.5.0] -- 2024-11-22
 
