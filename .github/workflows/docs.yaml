@@ -26,7 +26,7 @@ jobs:
     - name: setup_miniconda
       uses: conda-incubator/setup-miniconda@v3
       with:
-        python-version: 3.11
+        python-version: "3.14"
         environment-file: docs/requirements.yaml
         auto-update-conda: true
         channel-priority: flexible

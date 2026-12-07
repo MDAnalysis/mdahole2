@@ -21,9 +21,14 @@ The rules for this file:
 ### Authors
 - RubenChM
 - aminkvh
+- orbeckst
+
+### Added
+- Support for Python 3.14 (issue #75)
 
 ### Changed
-- Removed deprecated `util.which` function
+- Python 3.10 has now been dropped (minimum Python is 3.11) (issue #75)
+- Removed deprecated `util.which` function (PR #67)
 - Update CoC (Issue #66)
 
 ### Fixed
