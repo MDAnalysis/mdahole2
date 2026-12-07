@@ -55,6 +55,8 @@ The rules for this file:
 - CI: deployment workflow builds, checks and tests the package
   itself instead of using the MDAnalysis/pypi-deployment action
   (issue #79)
+- CI: set the duecredit citation style so duecredit no longer
+  errors at the end of the tests (issue #78)
 
 ## [0.5.0] -- 2024-11-22
 

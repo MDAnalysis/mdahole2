@@ -84,6 +84,9 @@ jobs:
     - name: Run tests
       env:
         DUECREDIT_ENABLE: 'yes'
+        # duecredit defaults to the 'harvard1' style, which citeproc-py
+        # renamed; set the new name to avoid an error at exit (issue #78)
+        DUECREDIT_STYLE: 'harvard-cite-them-right'
       run: |
         pytest -n auto -v --cov=mdahole2 --cov-report=xml --color=yes mdahole2/tests/
 
