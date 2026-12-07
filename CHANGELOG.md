@@ -33,6 +33,10 @@ The rules for this file:
 - Update CoC (Issue #66)
 
 ### Fixed
+- Long file names are copied instead of symlinked when symlinks
+  cannot be created, e.g. on Windows without admin rights or
+  Developer Mode; the copies are deleted with the other temporary
+  files (Issue #27)
 - Replaced `pkg_resources`, which was removed in setuptools 81, with
   `importlib.resources` to locate data files (PR #71)
 - Packaging: use SPDX license expression (requires setuptools >= 77),

@@ -41,7 +41,9 @@ import MDAnalysis as mda
 from MDAnalysis.exceptions import ApplicationError
 from mdahole2 import analysis as hole2
 from mdahole2.analysis.templates import exe_err
-from mdahole2.analysis.utils import check_and_fix_long_filename
+from mdahole2.analysis.utils import (check_and_fix_long_filename,
+                                     is_temporary_file,
+                                     write_simplerad2)
 from mdahole2.tests.datafiles import PDB_HOLE, MULTIPDB_HOLE, DCD
 
 
@@ -57,6 +59,14 @@ def rlimits_missing():
     except ImportError:
         return True
     return False
+
+
+@pytest.fixture()
+def no_symlink(monkeypatch):
+    """Make os.symlink fail as on Windows without the symlink privilege."""
+    def symlink(*args, **kwargs):
+        raise OSError("symbolic link privilege not held")
+    monkeypatch.setattr(os, 'symlink', symlink)
 
 
 class TestCheckAndFixLongFilename(object):
@@ -86,7 +96,8 @@ class TestCheckAndFixLongFilename(object):
             u.atoms.write(path)
 
             fixed = check_and_fix_long_filename(path)
-            assert os.path.islink(fixed)
+            # a symlink, or a copy where symlinks are not allowed (Issue #27)
+            assert is_temporary_file(fixed, path)
             assert fixed.endswith(short_name)
 
     @pytest.mark.skipif(os.name == 'nt' and sys.maxsize <= 2**32,
@@ -95,9 +106,34 @@ class TestCheckAndFixLongFilename(object):
         long_name = 'a'*10 + self.filename
 
         with tmpdir.as_cwd():
+            with open(long_name, 'w') as f:
+                f.write('ATOM\n')
             fixed = check_and_fix_long_filename(long_name)
-            assert os.path.islink(fixed)
+            # a symlink, or a copy where symlinks are not allowed (Issue #27)
+            assert is_temporary_file(fixed, long_name)
             assert not fixed.endswith(long_name)
+
+    def test_copy_without_symlink(self, tmpdir, no_symlink):
+        # Issue #27: Windows needs admin rights or Developer Mode for symlinks
+        long_name = 'a'*10 + self.filename
+        with tmpdir.as_cwd():
+            with open(long_name, 'w') as f:
+                f.write('ATOM\n')
+            fixed = check_and_fix_long_filename(long_name)
+            assert not os.path.islink(fixed)
+            assert len(fixed) <= self.max_length
+            with open(fixed) as f:
+                assert f.read() == 'ATOM\n'
+            assert is_temporary_file(fixed, long_name)
+
+    def test_is_temporary_file(self, tmpdir):
+        with tmpdir.as_cwd():
+            with open(self.filename, 'w') as f:
+                f.write('ATOM\n')
+            abspath = os.path.abspath(self.filename)
+            assert not is_temporary_file(self.filename, self.filename)
+            assert not is_temporary_file(self.filename, abspath)
+            assert not is_temporary_file('missing.pdb', 'missing.pdb')
 
 
 # @pytest.mark.skipif(executable_not_found("hole"),
@@ -226,6 +262,20 @@ class TestHole(object):
             assert len(glob.glob(str(pdbfiles))) == 0
             oldfiles = tmpdir.join('*.old')
             assert len(glob.glob(str(oldfiles))) == 0
+
+    def test_long_filename_copy(self, tmpdir, no_symlink):
+        # Issue #27: a copy is used for long names and deleted afterwards
+        dirname = 'really_' * 20 + 'long_name'
+        pdbfile = os.path.join(dirname, 'hole.pdb')
+        with tmpdir.as_cwd():
+            os.makedirs(dirname)
+            mda.Universe(self.filename).atoms.write(pdbfile)
+            profiles = hole2.hole(pdbfile, random_seed=self.random_seed,
+                                  keep_files=False)
+            assert len(profiles[0]) == self.profile_length
+            assert os.path.exists(pdbfile)
+            copies = glob.glob(os.path.join('tmp*', '*.pdb'))
+            assert len(copies) == 0, f"copies left: {copies}"
 
 
 # @pytest.mark.skipif(executable_not_found("hole"),
@@ -473,6 +523,25 @@ class TestHoleAnalysis(BaseTestHole):
             radius = np.where(profile.radius > 2.5, np.nan, profile.radius)
             assert_almost_equal(z, radius)
             assert line.get_label() == str(frame)
+
+    def test_long_vdwradii_copy(self, universe, tmpdir, no_symlink):
+        # Issue #27: a copy is used for long names and deleted afterwards
+        dirname = 'really_' * 20 + 'long_name'
+        radfile = os.path.join(dirname, 'radii.rad')
+        with tmpdir.as_cwd():
+            os.makedirs(dirname)
+            with open(write_simplerad2()) as src:
+                radii = src.read()
+            with open(radfile, 'w') as f:
+                f.write(radii)
+            with hole2.HoleAnalysis(universe, vdwradii_file=radfile) as h:
+                h.run(start=self.start, stop=self.start + 1,
+                      random_seed=self.random_seed)
+                assert not os.path.islink(h.vdwradii_file)
+                assert h.vdwradii_file in h.tmp_files
+            assert os.path.exists(radfile)
+            copies = glob.glob(os.path.join('tmp*', '*.rad'))
+            assert len(copies) == 0, f"copies left: {copies}"
 
     def test_none_filename(self, tmpdir):
         universe_none_filename = mda.Universe(PDB_HOLE, in_memory=True)
