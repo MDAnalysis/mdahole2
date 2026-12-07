@@ -1,6 +1,6 @@
 [build-system]
 requires = [
-  "setuptools >= 40.9.0",
+  "setuptools >= 77.0.0",
   "versioningit",
 ]
 build-backend = "setuptools.build_meta"
@@ -8,7 +8,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mdahole2"
 description = "A Python interface for the HOLE suite tools to analyze an ion channel pore or transporter pathway as a function of time or arbitrary order parameters."
-license = {file = "LICENSE" }
+license = "LGPL-2.1-or-later"
+license-files = ["LICENSE"]
 authors = [
     {name = "MDAnalysis", email = "mdanalysis@numfocus.org"},
 ]
@@ -19,18 +20,17 @@ classifiers = [
     "Development Status :: 6 - Mature",
     "Environment :: Console",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
     "Programming Language :: C",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "MDAnalysis>=2.1.0",
 ]
@@ -52,15 +52,22 @@ test = [
 ]
 doc = [
     "sphinx",
-    "sphinx_rtd_theme",
+    "sphinxcontrib-bibtex",
+    "mdanalysis-sphinx-theme",
 ]
 
 [project.urls]
 source = "https://github.com/MDAnalysis/mdahole2"
 documentation = "https://www.mdanalysis.org/mdahole2/"
 
-[tool.setuptools.packages]
-find = {namespaces = false, include=["mdahole2"], exclude=["devtools", "docs"]}
+[tool.setuptools.packages.find]
+include = ["mdahole2*"]
+exclude = ["*.__pycache__"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"mdahole2.data" = ["*.txt", "*.md"]
+"mdahole2.tests.data" = ["*"]
 
 [tool.pytest.ini_options]
 minversion = "6.0"
