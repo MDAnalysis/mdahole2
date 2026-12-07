@@ -55,6 +55,9 @@ doc = [
     "sphinxcontrib-bibtex",
     "mdanalysis-sphinx-theme",
 ]
+parallel = [
+    "dask",
+]
 
 [project.urls]
 source = "https://github.com/MDAnalysis/mdahole2"

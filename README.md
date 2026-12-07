@@ -13,14 +13,14 @@ mdahole2 is bound by a [Code of Conduct](https://github.com/MDAnalysis/mdahole2/
 
 ### Installation
 
-From conda:
+From conda-forge:
 ```
-conda install -c conda-forge mdahole2
+mamba install -c conda-forge mdahole2
 ```
 
-In case you want to use an already installed version of [hole2](https://www.holeprogram.org/) built from [source](https://github.com/osmart/hole2) or by installing it from conda (`conda install -c conda-forge hole2`), you can use a version without `hole2` as dependency:
+In case you want to use an already installed version of [hole2](https://www.holeprogram.org/) built from [source](https://github.com/osmart/hole2) or by installing it from conda-forge (`mamba install -c conda-forge hole2`), you can use a version without `hole2` as dependency:
 ```
-conda install -c conda-forge mdahole2-base
+mamba install -c conda-forge mdahole2-base
 ```
 
 Or install from pip:
@@ -28,34 +28,37 @@ Or install from pip:
 pip install mdahole2
 ```
 
-Note that `mdahole2` is only supported on Linux and macOS.
+`mdahole2` is tested on Linux and macOS. On Windows there is no
+conda-forge `hole2` package, so you need to build [hole2](https://github.com/osmart/hole2)
+from source; see the [documentation](https://www.mdanalysis.org/mdahole2/).
 
 #### From source
 
 To build `mdahole2` from source,
 we highly recommend using virtual environments.
 If possible, we strongly recommend that you use
-[Anaconda](https://docs.conda.io/en/latest/) as your package manager.
-Below we provide instructions both for `conda` and
+[mamba](https://mamba.readthedocs.io/) / [conda](https://docs.conda.io/en/latest/)
+as your package manager.
+Below we provide instructions both for `mamba` and
 for `pip`.
 
 
 
-##### With conda
+##### With mamba
 
-Ensure that you have [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) installed.
+Ensure that you have [mamba](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html) installed.
 
 Create a virtual environment and activate it:
 
 ```
-conda create --name mdahole2
-conda activate mdahole2
+mamba create --name mdahole2
+mamba activate mdahole2
 ```
 
 Install the development and documentation dependencies:
 
 ```
-conda env update --name mdahole2 --file devtools/conda-envs/test_env.yaml --file docs/requirements.yaml
+mamba env update --name mdahole2 --file devtools/conda-envs/test_env.yaml --file docs/requirements.yaml
 ```
 
 Build this package from source:
@@ -67,13 +70,13 @@ pip install -e .
 If you want to update your dependencies (which can be risky!), run:
 
 ```
-conda update --all
+mamba update --all
 ```
 
 And when you are finished, you can exit the virtual environment with:
 
 ```
-conda deactivate
+mamba deactivate
 ```
 
 ##### With pip
@@ -97,7 +100,7 @@ The mdahole2 source code is hosted at https://github.com/MDAnalysis/mdahole2
 and is available under the Lesser GNU Public Licence, v2.1 or any higher version
 (see the file [LICENSE](https://github.com/MDAnalysis/mdahole2/blob/main/LICENSE)).
 
-Copyright (c) 2022, The MDAnalysis Development Team and all contributors
+Copyright (c) 2022-2026, The MDAnalysis Development Team and all contributors
                     listed in the file AUTHORS
 
 

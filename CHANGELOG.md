@@ -15,17 +15,24 @@ The rules for this file:
     * YYYY-MM-DD date format (following ISO 8601)
   * accompany each entry with github issue/PR number (Issue #xyz)
 -->
-
 ## [Unreleased]
+### Authors
+### Added
+### Changed
+### Fixed
+
+## [0.6.0] -- 2026-12-07
 
 ### Authors
+- fiona-naughton
 - RubenChM
-- aminkvh
+- jennaswa
 - orbeckst
+- aminkvh
 
 ### Added
-- Support for Python 3.14 (issue #75)
-- Tested platforms Linux x86_64 and macOS arm64 (issue #72)
+- Support for Python 3.14 (Issue #75)
+- Tested platforms Linux x86_64 and macOS arm64 (Issue #72)
 - `HoleAnalysis` can be run in parallel over frames with the
   `multiprocessing` and `dask` backends (Issue #60)
 - `HoleAnalysis.run()` accepts the `frames`, `n_workers`, `n_parts`,
@@ -36,7 +43,7 @@ The rules for this file:
   the working directory that parallel HOLE processes would share
 
 ### Changed
-- Python 3.10 has now been dropped (minimum Python is 3.11) (issue #75)
+- Python 3.10 has now been dropped (minimum Python is 3.11) (Issue #75)
 - Removed deprecated `util.which` function (PR #67)
 - Update CoC (Issue #66)
 - MDAnalysis >= 2.8.0 is now required
@@ -47,16 +54,16 @@ The rules for this file:
 - Long file names are copied instead of symlinked when symlinks
   cannot be created, e.g. on Windows without admin rights or
   Developer Mode; the copies are deleted with the other temporary
-  files (Issue #27)
+  files (Issue #27 and #29)
 - Replaced `pkg_resources`, which was removed in setuptools 81, with
   `importlib.resources` to locate data files (PR #71)
 - Packaging: use SPDX license expression (requires setuptools >= 77),
-  include all subpackages and data files explicitly (issue #76)
+  include all subpackages and data files explicitly (Issue #76)
 - CI: deployment workflow builds, checks and tests the package
   itself instead of using the MDAnalysis/pypi-deployment action
-  (issue #79)
+  (Issue #79)
 - CI: set the duecredit citation style so duecredit no longer
-  errors at the end of the tests (issue #78)
+  errors at the end of the tests (Issue #78)
 
 ## [0.5.0] -- 2024-11-22
 
@@ -131,6 +138,9 @@ in the AUTHORS.md file.
 
 ## Changed
 
-[Unreleased]: https://github.com/MDAnalysis/mdahole2/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/MDAnalysis/mdahole2/compare/0.6.0...HEAD
+[0.6.0]: https://github.com/MDAnalysis/mdahole2/compare/0.5.0...0.6.0
+[0.5.0]: https://github.com/MDAnalysis/mdahole2/compare/0.4.0...0.5.0
+[0.4.0]: https://github.com/MDAnalysis/mdahole2/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/MDAnalysis/mdahole2/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/MDAnalysis/mdahole2/releases/tag/0.2.0
