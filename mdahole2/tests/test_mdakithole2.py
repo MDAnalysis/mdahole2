@@ -82,7 +82,7 @@ class TestCheckAndFixLongFilename(object):
         path = os.path.join(dirname, short_name)
         with tmpdir.as_cwd():
             os.makedirs(dirname)
-            u = mda.Universe(PDB_HOLE)
+            u = mda.Universe(PDB_HOLE, dt=1.0)
             u.atoms.write(path)
 
             fixed = check_and_fix_long_filename(path)
@@ -133,7 +133,7 @@ class TestHole(object):
         assert contents.endswith(hole_input)
 
     def test_input_options(self, tmpdir):
-        u = mda.Universe(PDB_HOLE)
+        u = mda.Universe(PDB_HOLE, dt=1.0)
         cog = u.select_atoms('protein').center_of_geometry()
 
         with tmpdir.as_cwd():
@@ -241,7 +241,7 @@ class BaseTestHole(object):
     # (eg iteration) because this is not safe in parallel
     @pytest.fixture()
     def universe(self):
-        return mda.Universe(self.filename)
+        return mda.Universe(self.filename, dt=1.0)
 
     @pytest.fixture()
     def hole(self, universe, tmpdir):
@@ -275,7 +275,7 @@ class TestOSError:
 
     @pytest.fixture()
     def universe(self):
-        return mda.Universe(MULTIPDB_HOLE)
+        return mda.Universe(MULTIPDB_HOLE, dt=1.0)
 
     def test_hole_method_oserror(self):
         errmsg = exe_err.format(name='dummy_path', kw='executable')
@@ -722,10 +722,10 @@ class TestHoleModule(object):
     except ImportError:
         pass
 
-    @staticmethod
     @pytest.fixture()
+    @staticmethod
     def universe():
-        return mda.Universe(MULTIPDB_HOLE)
+        return mda.Universe(MULTIPDB_HOLE, dt=1.0)
 
     @pytest.mark.skipif(rlimits_missing,
                         reason="Test skipped because platform does not allow setting rlimits")

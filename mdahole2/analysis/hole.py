@@ -1035,6 +1035,9 @@ class HoleAnalysis(AnalysisBase):
 
         order_parameters = np.asarray(order_parameters)
 
+        # note: order parameters are indexed by absolute frame number and not
+        # sliced frame number, therefore use self._trajectory and not
+        # self._sliced_trajectory
         if len(order_parameters) != len(self._trajectory):
             msg = ('The number of order parameters ({}) must match the '
                    'length of the trajectory ({} frames)')
