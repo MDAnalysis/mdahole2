@@ -28,7 +28,9 @@ The rules for this file:
 
 ### Fixed
 - Replaced `pkg_resources`, which was removed in setuptools 81, with
-  `importlib.resources` to locate data files
+  `importlib.resources` to locate data files (PR #71)
+- Packaging: use SPDX license expression (requires setuptools >= 77),
+  include all subpackages and data files explicitly (issue #76)
 
 ## [0.5.0] -- 2024-11-22
 
