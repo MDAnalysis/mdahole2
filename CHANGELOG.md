@@ -52,6 +52,9 @@ The rules for this file:
   `importlib.resources` to locate data files (PR #71)
 - Packaging: use SPDX license expression (requires setuptools >= 77),
   include all subpackages and data files explicitly (issue #76)
+- CI: deployment workflow builds, checks and tests the package
+  itself instead of using the MDAnalysis/pypi-deployment action
+  (issue #79)
 
 ## [0.5.0] -- 2024-11-22
 
