@@ -1,7 +1,6 @@
 name: mdahole2-docs
 channels:
   - conda-forge
-  - default
 dependencies:
   - pip
   - python

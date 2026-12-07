@@ -25,16 +25,13 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: setup_miniconda
-      uses: conda-incubator/setup-miniconda@v3
+    - name: setup_micromamba
+      uses: mamba-org/setup-micromamba@v3
       with:
-        python-version: "3.14"
         environment-file: docs/requirements.yaml
-        auto-update-conda: true
-        channel-priority: flexible
-        channels: conda-forge
-        miniforge-variant: Miniforge3
-        use-mamba: true
+        environment-name: mdahole2-docs
+        create-args: >-
+          python=3.14
 
     - name: install dependencies
       run: |
