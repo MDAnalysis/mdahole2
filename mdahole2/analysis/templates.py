@@ -117,6 +117,9 @@ proc drawFrame { name element op } {
             global vmd_frame triangles no_water_color one_water_color double_water_color;
             set frame $vmd_frame([molinfo top])
             draw delete all;
+            # frames without a surface (create_vmd_surface step > 1)
+            # show nothing
+            if {![info exists triangles($frame)]} { return }
 
             draw color $no_water_color;
             foreach shape [lindex $triangles($frame) 0] {

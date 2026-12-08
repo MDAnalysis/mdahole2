@@ -389,6 +389,30 @@ class TestHoleAnalysis(BaseTestHole):
         vmd_file = tmpdir.join('hole.vmd')
         assert len(glob.glob(str(vmd_file))) == 1
 
+    def test_create_vmd_surface_step(self, universe, tmpdir):
+        with tmpdir.as_cwd():
+            h = hole2.HoleAnalysis(universe)
+            h.run(start=1, stop=8)
+            h.create_vmd_surface(filename='hole.vmd', step=3)
+            with open('hole.vmd') as s:
+                text = s.read()
+        found = [int(i) for i in re.findall(r"set triangles\((\d+)\)", text)]
+        assert_equal(found, [0, 3, 6])
+        assert 'info exists triangles($frame)' in text
+
+    @pytest.mark.parametrize("step", [0, -1, 1.5])
+    def test_create_vmd_surface_bad_step(self, hole, tmpdir, step):
+        with tmpdir.as_cwd():
+            with pytest.raises(ValueError, match="step must be"):
+                hole.create_vmd_surface(filename='hole.vmd', step=step)
+
+    def test_create_vmd_surface_no_file_on_error(self, hole, tmpdir):
+        # too many points make sos_triangle fail (Issue 28)
+        with tmpdir.as_cwd():
+            with pytest.raises(OSError):
+                hole.create_vmd_surface(filename='hole.vmd', dot_density=35)
+            assert not os.path.exists('hole.vmd')
+
     @pytest.mark.parametrize("start,stop,step", [
         (1, 9, 2), (1, None, 3), (5, -2, None)])
     def test_nonzero_start_surface(self, universe, tmpdir,

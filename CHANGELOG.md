@@ -17,8 +17,15 @@ The rules for this file:
 -->
 ## [Unreleased]
 ### Authors
+- aminkvh
+
 ### Added
+- `create_vmd_surface()` has a `step` keyword to make surfaces for only
+  every n-th frame, to keep the VMD file small (Issue #84)
 ### Changed
+- `create_vmd_surface()` writes the surface file frame by frame, so long
+  trajectories no longer need the whole file in memory, and does not
+  leave a broken file behind on errors (Issue #84)
 ### Fixed
 
 ## [0.6.0] -- 2026-12-07
