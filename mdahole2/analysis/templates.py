@@ -138,3 +138,44 @@ proc drawFrame { name element op } {
 drawFrame 0 0 0
 """
 
+# per_frame=True: the surface of each frame is in its own file in a folder
+# next to the script, and only the frame shown is read, so VMD does not keep
+# all surfaces in memory
+vmd_script_per_frame = r"""set no_water_color {no_water_color}
+set one_water_color {one_water_color}
+set double_water_color {double_water_color}
+set hole_surface_dir [file join [file dirname [file normalize [info script]]] {{{folder}}}]
+
+global vmd_frame;
+trace add variable vmd_frame([molinfo top]) write drawFrame
+
+proc drawFrame {{ name element op }} {{
+            global vmd_frame hole_surface_dir no_water_color one_water_color double_water_color;
+            set frame $vmd_frame([molinfo top])
+            draw delete all;
+            # frames without a surface (create_vmd_surface step > 1)
+            # show nothing
+            set path [file join $hole_surface_dir [format "frame_%06d.tri" $frame]]
+            if {{![file exists $path]}} {{ return }}
+            set f [open $path r]
+            # the file holds the same braced list as in the single file mode
+            set triangles [lindex [read $f] 0]
+            close $f
+
+            draw color $no_water_color;
+            foreach shape [lindex $triangles 0] {{
+                draw trinorm {{*}}$shape
+            }}
+            draw color $one_water_color;
+            foreach shape [lindex $triangles 1] {{
+                draw trinorm {{*}}$shape
+            }}
+            draw color $double_water_color;
+            foreach shape [lindex $triangles 2] {{
+                draw trinorm {{*}}$shape
+            }}
+        }}
+
+drawFrame 0 0 0
+"""
+
