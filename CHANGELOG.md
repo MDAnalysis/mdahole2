@@ -17,9 +17,14 @@ The rules for this file:
 -->
 ## [Unreleased]
 ### Authors
+- aminkvh
+
 ### Added
 ### Changed
 ### Fixed
+- `create_vmd_surface()` errors from `sph_process` or `sos_triangle` now
+  show the program output and suggest a lower `dot_density`, instead of
+  a misleading `PermissionError` (Issue #28)
 
 ## [0.6.0] -- 2026-12-07
 

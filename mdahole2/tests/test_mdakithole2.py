@@ -389,6 +389,15 @@ class TestHoleAnalysis(BaseTestHole):
         vmd_file = tmpdir.join('hole.vmd')
         assert len(glob.glob(str(vmd_file))) == 1
 
+    def test_create_vmd_surface_too_many_points(self, hole, tmpdir):
+        # Issue 28: too many surface points make sos_triangle fail; the
+        # error should say so and not show up as a PermissionError
+        with tmpdir.as_cwd():
+            with pytest.raises(OSError, match="sos_triangle failed") as exc:
+                hole.create_vmd_surface(filename='hole.vmd', dot_density=35)
+        assert type(exc.value) is OSError
+        assert "dot_density (now 35)" in str(exc.value)
+
     @pytest.mark.parametrize("start,stop,step", [
         (1, 9, 2), (1, None, 3), (5, -2, None)])
     def test_nonzero_start_surface(self, universe, tmpdir,
