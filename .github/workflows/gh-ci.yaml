@@ -57,10 +57,7 @@ jobs:
           python=${{ matrix.python-version }}
 
     - name: Install MDAnalysis version
-      # Pinned to the fix in MDAnalysis/install-mdanalysis#16 because @main fails
-      # with micromamba; switch back to @main once
-      # MDAnalysis/install-mdanalysis#15 is resolved.
-      uses: MDAnalysis/install-mdanalysis@44cf01496714f057c094d1e9bad304bf91fc1b17
+      uses: MDAnalysis/install-mdanalysis@main
       with:
         version: ${{ matrix.mdanalysis-version }}
         install-tests: false
