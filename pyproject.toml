@@ -55,6 +55,9 @@ doc = [
     "sphinxcontrib-bibtex",
     "mdanalysis-sphinx-theme",
 ]
+parallel = [
+    "dask",
+]
 
 [project.urls]
 source = "https://github.com/MDAnalysis/mdahole2"
@@ -66,7 +69,6 @@ exclude = ["*.__pycache__"]
 namespaces = true
 
 [tool.setuptools.package-data]
-"mdahole2.data" = ["*.txt", "*.md"]
 "mdahole2.tests.data" = ["*"]
 
 [tool.pytest.ini_options]

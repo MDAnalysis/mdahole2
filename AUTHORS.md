@@ -67,8 +67,12 @@ The rules for this file:
 - Estefania Barreto-Ojeda <@ojeda-e>
 - Ian Kenney <@ianmkenney>
 
+**2024**
+- Fiona Naughton <@fiona-naughton>
+
 **2025**
 - Rubén Chaves <@RubenChM>
 
 **2026**
+- Jenna Swarthout Goddard <@jennaswa>
 - Amin Akbari <@aminkvh>
