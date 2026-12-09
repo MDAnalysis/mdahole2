@@ -397,6 +397,66 @@ class TestHoleAnalysis(BaseTestHole):
                 hole.create_vmd_surface(filename='hole.vmd', dot_density=35)
         assert type(exc.value) is OSError
         assert "dot_density (now 35)" in str(exc.value)
+        
+    def test_create_vmd_surface_step(self, universe, tmpdir):
+        with tmpdir.as_cwd():
+            h = hole2.HoleAnalysis(universe)
+            h.run(start=1, stop=8)
+            h.create_vmd_surface(filename='hole.vmd', step=3)
+            with open('hole.vmd') as s:
+                text = s.read()
+        found = [int(i) for i in re.findall(r"set triangles\((\d+)\)", text)]
+        assert_equal(found, [0, 3, 6])
+        assert 'info exists triangles($frame)' in text
+
+    def test_create_vmd_surface_per_frame(self, universe, tmpdir):
+        with tmpdir.as_cwd():
+            h = hole2.HoleAnalysis(universe)
+            h.run(start=1, stop=8)
+            h.create_vmd_surface(filename='hole.vmd', step=3, per_frame=True)
+            folders = [d for d in os.listdir('.') if os.path.isdir(d)]
+            assert len(folders) == 1
+            folder = folders[0]
+            # MULTIPDB_HOLE is 1grm_elNemo_mode7.pdb.bz2
+            assert re.fullmatch(r"1grm_elNemo_mode7_\d{8}-\d{6}_surfaces",
+                                folder)
+            assert sorted(os.listdir(folder)) == [
+                'frame_000000.tri', 'frame_000003.tri', 'frame_000006.tri']
+            with open('hole.vmd') as f:
+                script = f.read()
+            # same surfaces as in the single file mode
+            h.create_vmd_surface(filename='single.vmd', step=3)
+            with open('single.vmd') as f:
+                single = re.findall(r"set triangles\((\d+)\) (.*)", f.read())
+            for i, tri in single:
+                path = os.path.join(folder, f'frame_{int(i):06d}.tri')
+                with open(path) as f:
+                    assert f.read() == tri
+        # the script only reads the frame files, it holds no surfaces
+        assert '{' + folder + '}' in script
+        assert 'set triangles(' not in script
+
+    def test_create_vmd_surface_per_frame_no_files_on_error(self, hole,
+                                                            tmpdir):
+        with tmpdir.as_cwd():
+            with pytest.raises(OSError):
+                hole.create_vmd_surface(filename='hole.vmd', dot_density=35,
+                                        per_frame=True)
+            assert not os.path.exists('hole.vmd')
+            assert not [d for d in os.listdir('.') if d.endswith('_surfaces')]
+
+    @pytest.mark.parametrize("step", [0, -1, 1.5])
+    def test_create_vmd_surface_bad_step(self, hole, tmpdir, step):
+        with tmpdir.as_cwd():
+            with pytest.raises(ValueError, match="step must be"):
+                hole.create_vmd_surface(filename='hole.vmd', step=step)
+
+    def test_create_vmd_surface_no_file_on_error(self, hole, tmpdir):
+        # too many points make sos_triangle fail (Issue 28)
+        with tmpdir.as_cwd():
+            with pytest.raises(OSError):
+                hole.create_vmd_surface(filename='hole.vmd', dot_density=35)
+            assert not os.path.exists('hole.vmd')
 
     @pytest.mark.parametrize("start,stop,step", [
         (1, 9, 2), (1, None, 3), (5, -2, None)])
