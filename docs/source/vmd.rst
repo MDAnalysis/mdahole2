@@ -191,13 +191,18 @@ Or write each frame's surface to its own file with ``per_frame=True``::
 
 This creates a folder next to :file:`hole_surface.vmd`, named after the
 trajectory and the current date and time (e.g.
-:file:`traj_20261207-153000_surfaces`), with one file per frame.
+:file:`1grm_elNemo_mode7_20261207-153000_surfaces`), with one file per frame.
 :file:`hole_surface.vmd` is then a small script that reads only the surface
-of the frame shown in VMD. It is loaded the same way:
+of the frame shown in VMD. It is loaded the same way, in the Tcl console:
 
 .. code-block:: tcl
 
+   # load the trajectory
+   mol new 1grm_elNemo_mode7.pdb waitfor all
+   # load the HOLE surfaces; each frame's surface is read when it is shown
    source hole_surface.vmd
+   # play the trajectory
+   animate forward
 
 VMD then needs much less memory, while the files on disk are about as large
 as one big file. Keep the folder next to :file:`hole_surface.vmd`, e.g. zip

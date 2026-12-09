@@ -892,8 +892,11 @@ class HoleAnalysis(AnalysisBase):
         script *filename* that reads only the frame shown."""
         trajfile = getattr(self.universe.trajectory, 'filename', None)
         name = os.path.basename(trajfile) if trajfile else 'hole'
-        # drop all extensions, also of compressed files like traj.pdb.gz
-        name = util.greedy_splitext(name)[0] or 'hole'
+        # drop the extension, also of compressed files like traj.pdb.gz
+        name, ext = util.get_ext(name)
+        if ext in ('gz', 'bz2'):
+            name = util.get_ext(name)[0]
+        name = name or 'hole'
         # keep the name safe for Tcl and file systems
         name = re.sub(r'[^A-Za-z0-9_.-]', '_', name)
         folder = f"{name}_{time.strftime('%Y%m%d-%H%M%S')}_surfaces"
