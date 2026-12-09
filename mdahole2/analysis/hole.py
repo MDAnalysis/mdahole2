@@ -861,9 +861,14 @@ class HoleAnalysis(AnalysisBase):
         if per_frame:
             return self._write_vmd_surface_per_frame(filename, dot_density,
                                                      step, colors)
+        else:
+            return self._write_vmd_surface_file(filename, dot_density,
+                                                step, colors)
 
-        # write one frame at a time so that long trajectories do not need
-        # the whole surface file in memory
+    def _write_vmd_surface_file(self, filename, dot_density, step, colors):
+        """Write the surfaces of all frames into one VMD script *filename*,
+        one frame at a time so that long trajectories do not need the whole
+        file in memory."""
         try:
             with open(filename, 'w') as out:
                 out.write(vmd_script_array.format(**colors))
@@ -887,11 +892,8 @@ class HoleAnalysis(AnalysisBase):
         script *filename* that reads only the frame shown."""
         trajfile = getattr(self.universe.trajectory, 'filename', None)
         name = os.path.basename(trajfile) if trajfile else 'hole'
-        # drop the extension, also of compressed files like traj.pdb.gz
-        for ext in ('.gz', '.bz2', '.xz'):
-            if name.endswith(ext):
-                name = name[:-len(ext)]
-        name = os.path.splitext(name)[0] or 'hole'
+        # drop all extensions, also of compressed files like traj.pdb.gz
+        name = util.greedy_splitext(name)[0] or 'hole'
         # keep the name safe for Tcl and file systems
         name = re.sub(r'[^A-Za-z0-9_.-]', '_', name)
         folder = f"{name}_{time.strftime('%Y%m%d-%H%M%S')}_surfaces"
@@ -915,6 +917,7 @@ class HoleAnalysis(AnalysisBase):
             except OSError:
                 pass
             raise
+
         logger.info(f"VMD surfaces of each frame written to {folder_path}")
         return filename
 
