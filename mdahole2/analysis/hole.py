@@ -21,6 +21,7 @@
 # J. Comput. Chem. 32 (2011), 2319--2327, doi:10.1002/jcc.21787
 #
 import os
+import re
 import errno
 import shutil
 import tempfile
@@ -40,7 +41,7 @@ from .utils import (check_and_fix_long_filename, is_temporary_file,
                     write_simplerad2, set_up_hole_input, run_hole,
                     collect_hole, create_vmd_surface)
 from .templates import (vmd_script_array,
-                        vmd_script_function, exe_err,
+                        vmd_script_function, vmd_script_per_frame, exe_err,
                         IGNORE_RESIDUES)
 
 logger = logging.getLogger(__name__)
@@ -774,7 +775,8 @@ class HoleAnalysis(AnalysisBase):
 
     def create_vmd_surface(self, filename='hole.vmd', dot_density=15,
                            no_water_color='red', one_water_color='green',
-                           double_water_color='blue'):
+                           double_water_color='blue', step=1,
+                           per_frame=False):
         """Process HOLE output to create a smooth pore surface suitable for VMD.
 
         Takes the ``sphpdb`` file for each frame and feeds it to `sph_process
@@ -788,6 +790,10 @@ class HoleAnalysis(AnalysisBase):
         --> Tk Console` ::
 
            source hole.vmd
+
+        Surface 0 belongs to the first analysed frame, so load the same
+        frames in VMD that were analysed (e.g. for ``run(start=10)`` start
+        loading the trajectory at frame 10).
 
         The level of detail is determined by ``dot_density``. The surface
         will be colored by ``no_water_color``, ``one_water_color``, and
@@ -822,6 +828,20 @@ class HoleAnalysis(AnalysisBase):
             Color of the surface where the radius is at least double the
             minimum radius for one water molecule.
 
+        step: int, optional
+            only make a surface for every ``step``-th analysed frame, to keep
+            the file small for long trajectories. In VMD, frames without a
+            surface show no surface. Default: 1 (all frames)
+
+        per_frame: bool, optional
+            write the surface of each frame to its own file, in a new folder
+            next to ``filename`` named after the trajectory and the current
+            date and time (e.g. ``traj_20261207-153000_surfaces``).
+            ``filename`` is then a small script that reads only the frame
+            shown in VMD, so VMD needs much less memory for long
+            trajectories. Keep the folder next to ``filename``.
+            Default: ``False`` (all surfaces in ``filename``)
+
 
         Returns
         -------
@@ -832,15 +852,87 @@ class HoleAnalysis(AnalysisBase):
         if not np.any(self.results.get("sphpdbs", [])):
             raise ValueError('No sphpdb files to read. Try calling run()')
 
-        frames = []
-        for i, frame in enumerate(self.frames):
-            sphpdb = self.results.sphpdbs[i]
-            tmp_tri = create_vmd_surface(sphpdb=sphpdb,
-                                         sph_process=self.exe['sph_process'],
-                                         sos_triangle=self.exe['sos_triangle'],
-                                         dot_density=dot_density)
+        if not isinstance(step, (int, np.integer)) or step < 1:
+            raise ValueError(f'step must be an integer >= 1, not {step!r}')
 
-            shapes = [[], [], []]
+        colors = dict(no_water_color=no_water_color,
+                      one_water_color=one_water_color,
+                      double_water_color=double_water_color)
+        if per_frame:
+            return self._write_vmd_surface_per_frame(filename, dot_density,
+                                                     step, colors)
+        else:
+            return self._write_vmd_surface_file(filename, dot_density,
+                                                step, colors)
+
+    def _write_vmd_surface_file(self, filename, dot_density, step, colors):
+        """Write the surfaces of all frames into one VMD script *filename*,
+        one frame at a time so that long trajectories do not need the whole
+        file in memory."""
+        try:
+            with open(filename, 'w') as out:
+                out.write(vmd_script_array.format(**colors))
+                for i in range(0, len(self.frames), step):
+                    tri = self._vmd_frame_triangles(i, dot_density)
+                    out.write(f'set triangles({i}) {tri}\n')
+                out.write(vmd_script_function)
+        except BaseException:
+            # do not leave a broken surface file behind
+            try:
+                os.unlink(filename)
+            except OSError:
+                pass
+            raise
+
+        return filename
+
+    def _write_vmd_surface_per_frame(self, filename, dot_density, step,
+                                     colors):
+        """Write one surface file per frame into a new folder and a VMD
+        script *filename* that reads only the frame shown."""
+        trajfile = getattr(self.universe.trajectory, 'filename', None)
+        name = os.path.basename(trajfile) if trajfile else 'hole'
+        # drop the extension, also of compressed files like traj.pdb.gz
+        name, ext = util.get_ext(name)
+        if ext in ('gz', 'bz2'):
+            name = util.get_ext(name)[0]
+        name = name or 'hole'
+        # keep the name safe for Tcl and file systems
+        name = re.sub(r'[^A-Za-z0-9_.-]', '_', name)
+        folder = f"{name}_{time.strftime('%Y%m%d-%H%M%S')}_surfaces"
+        folder_path = os.path.join(os.path.dirname(os.path.abspath(filename)),
+                                   folder)
+        os.makedirs(folder_path)
+        try:
+            for i in range(0, len(self.frames), step):
+                tri = self._vmd_frame_triangles(i, dot_density)
+                path = os.path.join(folder_path, f'frame_{i:06d}.tri')
+                with open(path, 'w') as out:
+                    out.write(tri)
+            with open(filename, 'w') as out:
+                out.write(vmd_script_per_frame.format(folder=folder,
+                                                      **colors))
+        except BaseException:
+            # do not leave a broken surface behind
+            shutil.rmtree(folder_path, ignore_errors=True)
+            try:
+                os.unlink(filename)
+            except OSError:
+                pass
+            raise
+
+        logger.info(f"VMD surfaces of each frame written to {folder_path}")
+        return filename
+
+    def _vmd_frame_triangles(self, i, dot_density):
+        """VMD triangles of the pore surface of frame index *i*, as a Tcl list
+        with the red, green and blue triangles."""
+        tmp_tri = create_vmd_surface(sphpdb=self.results.sphpdbs[i],
+                                     sph_process=self.exe['sph_process'],
+                                     sos_triangle=self.exe['sos_triangle'],
+                                     dot_density=dot_density)
+        shapes = [[], [], []]
+        try:
             with open(tmp_tri) as f:
                 for line in f:
                     if line.startswith('draw color'):
@@ -858,24 +950,12 @@ class HoleAnalysis(AnalysisBase):
                     if line.startswith('draw trinorm'):
                         line = line.strip('draw trinorm').strip()
                         dest.append('{{ {} }}'.format(line))
+        finally:
             try:
                 os.unlink(tmp_tri)
             except OSError:
                 pass
-
-            tri = '{ { ' + ' } { '.join(list(map(' '.join, shapes))) + ' } }'
-            frames.append(f'set triangles({i}) ' + tri)
-
-        trinorms = '\n'.join(frames)
-        vmd_1 = vmd_script_array.format(no_water_color=no_water_color,
-                                        one_water_color=one_water_color,
-                                        double_water_color=double_water_color)
-        vmd_text = vmd_1 + trinorms + vmd_script_function
-
-        with open(filename, 'w') as f:
-            f.write(vmd_text)
-
-        return filename
+        return '{ { ' + ' } { '.join(map(' '.join, shapes)) + ' } }'
 
     def min_radius(self):
         """Return the minimum radius over all profiles as a function of q."""
