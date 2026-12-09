@@ -501,6 +501,23 @@ def collect_hole(outfile='hole.out'):
         return recarrays
 
 
+def _program_failed_msg(name, returncode, output, dot_density, lines=5):
+    """Error message for a failed HOLE program, with the end of its output.
+
+    The return code is only shown in the message: as the errno of an
+    OSError it would be misleading (e.g. 1 turns into PermissionError).
+    """
+    if isinstance(output, bytes):
+        output = output.decode(errors="replace")
+    tail = "\n".join((output or "").strip().splitlines()[-lines:])
+    msg = (f"{name} failed (exit code {returncode}). The pore surface may"
+           f" have too many points for {name}: try a lower dot_density"
+           f" (now {dot_density}).")
+    if tail:
+        msg += f"\nLast lines of {name} output:\n{tail}"
+    return msg
+
+
 def create_vmd_surface(sphpdb='hole.sph',
                        filename=None,
                        sph_process='sph_process',
@@ -558,8 +575,10 @@ def create_vmd_surface(sphpdb='hole.sph',
                                           tmp_sos], stderr=subprocess.STDOUT)
     except subprocess.CalledProcessError as err:
         os.unlink(tmp_sos)
-        logger.fatal("sph_process failed ({0})".format(err.returncode))
-        raise OSError(err.returncode, "sph_process failed") from None
+        msg = _program_failed_msg("sph_process", err.returncode, err.output,
+                                  dot_density)
+        logger.fatal(msg)
+        raise OSError(msg) from None
     except:
         os.unlink(tmp_sos)
         raise
@@ -568,17 +587,17 @@ def create_vmd_surface(sphpdb='hole.sph',
         fd, filename = tempfile.mkstemp(suffix=".sos", text=True)
         os.close(fd)
     try:
-        # Could check: os.devnull if subprocess.DEVNULL not available (>3.3)
-        # Suppress stderr messages of sos_triangle
-        with open(tmp_sos) as sos, open(filename, "w") as triangles, \
-                open(os.devnull, 'w') as FNULL:
-            subprocess.check_call(
+        # keep stderr of sos_triangle to show it if the program fails
+        with open(tmp_sos) as sos, open(filename, "w") as triangles:
+            proc = subprocess.run(
                 [sos_triangle_path, "-s"], stdin=sos, stdout=triangles,
-                stderr=FNULL)
-    except subprocess.CalledProcessError as err:
-        logger.fatal("sos_triangle failed ({0})".format(err.returncode))
-        raise OSError(err.returncode, "sos_triangle failed") from None
+                stderr=subprocess.PIPE)
     finally:
         os.unlink(tmp_sos)
+    if proc.returncode != 0:
+        msg = _program_failed_msg("sos_triangle", proc.returncode,
+                                  proc.stderr, dot_density)
+        logger.fatal(msg)
+        raise OSError(msg)
 
     return filename
