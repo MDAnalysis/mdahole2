@@ -30,6 +30,7 @@ the MDAnalysis package.
 
    getting_started
    usage
+   vmd
    api
    references
 

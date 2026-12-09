@@ -21,7 +21,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mdahole2.analysis.hole &mdash; mdahole2 0.6.0+1.ge22f199 documentation</title>
+  <title>mdahole2.analysis.hole &mdash; mdahole2 0.6.0+2.g1c3e911 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/site.css" />
 
@@ -29,7 +29,7 @@
     <link rel="shortcut icon" href="../../../_static/mdanalysis-logo.ico"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=b017b81f"></script>
+      <script src="../../../_static/documentation_options.js?v=efafc44b"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/js/versions.js"></script>
@@ -83,6 +83,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../vmd.html">Using HOLE with VMD</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../api.html">API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../references.html">References</a></li>
 </ul>
@@ -136,6 +137,7 @@
 <span class="c1"># J. Comput. Chem. 32 (2011), 2319--2327, doi:10.1002/jcc.21787</span>
 <span class="c1">#</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">errno</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
@@ -155,7 +157,7 @@
                     <span class="n">write_simplerad2</span><span class="p">,</span> <span class="n">set_up_hole_input</span><span class="p">,</span> <span class="n">run_hole</span><span class="p">,</span>
                     <span class="n">collect_hole</span><span class="p">,</span> <span class="n">create_vmd_surface</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.templates</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">vmd_script_array</span><span class="p">,</span>
-                        <span class="n">vmd_script_function</span><span class="p">,</span> <span class="n">exe_err</span><span class="p">,</span>
+                        <span class="n">vmd_script_function</span><span class="p">,</span> <span class="n">vmd_script_per_frame</span><span class="p">,</span> <span class="n">exe_err</span><span class="p">,</span>
                         <span class="n">IGNORE_RESIDUES</span><span class="p">)</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
@@ -905,7 +907,8 @@
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.create_vmd_surface">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_vmd_surface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s1">'hole.vmd'</span><span class="p">,</span> <span class="n">dot_density</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
                            <span class="n">no_water_color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">one_water_color</span><span class="o">=</span><span class="s1">'green'</span><span class="p">,</span>
-                           <span class="n">double_water_color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">):</span>
+                           <span class="n">double_water_color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                           <span class="n">per_frame</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Process HOLE output to create a smooth pore surface suitable for VMD.</span>
 
 <span class="sd">        Takes the ``sphpdb`` file for each frame and feeds it to `sph_process</span>
@@ -919,6 +922,10 @@
 <span class="sd">        --&gt; Tk Console` ::</span>
 
 <span class="sd">           source hole.vmd</span>
+
+<span class="sd">        Surface 0 belongs to the first analysed frame, so load the same</span>
+<span class="sd">        frames in VMD that were analysed (e.g. for ``run(start=10)`` start</span>
+<span class="sd">        loading the trajectory at frame 10).</span>
 
 <span class="sd">        The level of detail is determined by ``dot_density``. The surface</span>
 <span class="sd">        will be colored by ``no_water_color``, ``one_water_color``, and</span>
@@ -953,6 +960,20 @@
 <span class="sd">            Color of the surface where the radius is at least double the</span>
 <span class="sd">            minimum radius for one water molecule.</span>
 
+<span class="sd">        step: int, optional</span>
+<span class="sd">            only make a surface for every ``step``-th analysed frame, to keep</span>
+<span class="sd">            the file small for long trajectories. In VMD, frames without a</span>
+<span class="sd">            surface show no surface. Default: 1 (all frames)</span>
+
+<span class="sd">        per_frame: bool, optional</span>
+<span class="sd">            write the surface of each frame to its own file, in a new folder</span>
+<span class="sd">            next to ``filename`` named after the trajectory and the current</span>
+<span class="sd">            date and time (e.g. ``traj_20261207-153000_surfaces``).</span>
+<span class="sd">            ``filename`` is then a small script that reads only the frame</span>
+<span class="sd">            shown in VMD, so VMD needs much less memory for long</span>
+<span class="sd">            trajectories. Keep the folder next to ``filename``.</span>
+<span class="sd">            Default: ``False`` (all surfaces in ``filename``)</span>
+
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -963,15 +984,88 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sphpdbs"</span><span class="p">,</span> <span class="p">[])):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No sphpdb files to read. Try calling run()'</span><span class="p">)</span>
 
-        <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frames</span><span class="p">):</span>
-            <span class="n">sphpdb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sphpdbs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-            <span class="n">tmp_tri</span> <span class="o">=</span> <span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">sphpdb</span><span class="o">=</span><span class="n">sphpdb</span><span class="p">,</span>
-                                         <span class="n">sph_process</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">'sph_process'</span><span class="p">],</span>
-                                         <span class="n">sos_triangle</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">'sos_triangle'</span><span class="p">],</span>
-                                         <span class="n">dot_density</span><span class="o">=</span><span class="n">dot_density</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">step</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'step must be an integer &gt;= 1, not </span><span class="si">{</span><span class="n">step</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span>
 
-            <span class="n">shapes</span> <span class="o">=</span> <span class="p">[[],</span> <span class="p">[],</span> <span class="p">[]]</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">no_water_color</span><span class="o">=</span><span class="n">no_water_color</span><span class="p">,</span>
+                      <span class="n">one_water_color</span><span class="o">=</span><span class="n">one_water_color</span><span class="p">,</span>
+                      <span class="n">double_water_color</span><span class="o">=</span><span class="n">double_water_color</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">per_frame</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_write_vmd_surface_per_frame</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">dot_density</span><span class="p">,</span>
+                                                     <span class="n">step</span><span class="p">,</span> <span class="n">colors</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_write_vmd_surface_file</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">dot_density</span><span class="p">,</span>
+                                                <span class="n">step</span><span class="p">,</span> <span class="n">colors</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_write_vmd_surface_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">dot_density</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">colors</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Write the surfaces of all frames into one VMD script *filename*,</span>
+<span class="sd">        one frame at a time so that long trajectories do not need the whole</span>
+<span class="sd">        file in memory."""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vmd_script_array</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">colors</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frames</span><span class="p">),</span> <span class="n">step</span><span class="p">):</span>
+                    <span class="n">tri</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vmd_frame_triangles</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">dot_density</span><span class="p">)</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s1">'set triangles(</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">) </span><span class="si">{</span><span class="n">tri</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vmd_script_function</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+            <span class="c1"># do not leave a broken surface file behind</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">raise</span>
+
+        <span class="k">return</span> <span class="n">filename</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_write_vmd_surface_per_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">dot_density</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span>
+                                     <span class="n">colors</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Write one surface file per frame into a new folder and a VMD</span>
+<span class="sd">        script *filename* that reads only the frame shown."""</span>
+        <span class="n">trajfile</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">universe</span><span class="o">.</span><span class="n">trajectory</span><span class="p">,</span> <span class="s1">'filename'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">trajfile</span><span class="p">)</span> <span class="k">if</span> <span class="n">trajfile</span> <span class="k">else</span> <span class="s1">'hole'</span>
+        <span class="c1"># drop the extension, also of compressed files like traj.pdb.gz</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">get_ext</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'gz'</span><span class="p">,</span> <span class="s1">'bz2'</span><span class="p">):</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">util</span><span class="o">.</span><span class="n">get_ext</span><span class="p">(</span><span class="n">name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">or</span> <span class="s1">'hole'</span>
+        <span class="c1"># keep the name safe for Tcl and file systems</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'[^A-Za-z0-9_.-]'</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y%m</span><span class="si">%d</span><span class="s1">-%H%M%S'</span><span class="p">)</span><span class="si">}</span><span class="s2">_surfaces"</span>
+        <span class="n">folder_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">filename</span><span class="p">)),</span>
+                                   <span class="n">folder</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder_path</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frames</span><span class="p">),</span> <span class="n">step</span><span class="p">):</span>
+                <span class="n">tri</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vmd_frame_triangles</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">dot_density</span><span class="p">)</span>
+                <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'frame_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s1">06d</span><span class="si">}</span><span class="s1">.tri'</span><span class="p">)</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tri</span><span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vmd_script_per_frame</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="n">folder</span><span class="p">,</span>
+                                                      <span class="o">**</span><span class="n">colors</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+            <span class="c1"># do not leave a broken surface behind</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">raise</span>
+
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"VMD surfaces of each frame written to </span><span class="si">{</span><span class="n">folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">filename</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_vmd_frame_triangles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">dot_density</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""VMD triangles of the pore surface of frame index *i*, as a Tcl list</span>
+<span class="sd">        with the red, green and blue triangles."""</span>
+        <span class="n">tmp_tri</span> <span class="o">=</span> <span class="n">create_vmd_surface</span><span class="p">(</span><span class="n">sphpdb</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sphpdbs</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+                                     <span class="n">sph_process</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">'sph_process'</span><span class="p">],</span>
+                                     <span class="n">sos_triangle</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">exe</span><span class="p">[</span><span class="s1">'sos_triangle'</span><span class="p">],</span>
+                                     <span class="n">dot_density</span><span class="o">=</span><span class="n">dot_density</span><span class="p">)</span>
+        <span class="n">shapes</span> <span class="o">=</span> <span class="p">[[],</span> <span class="p">[],</span> <span class="p">[]]</span>
+        <span class="k">try</span><span class="p">:</span>
             <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp_tri</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'draw color'</span><span class="p">):</span>
@@ -989,25 +1083,12 @@
                     <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'draw trinorm'</span><span class="p">):</span>
                         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'draw trinorm'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                         <span class="n">dest</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'{{ </span><span class="si">{}</span><span class="s1"> }}'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>
+        <span class="k">finally</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp_tri</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
                 <span class="k">pass</span>
-
-            <span class="n">tri</span> <span class="o">=</span> <span class="s1">'{ { '</span> <span class="o">+</span> <span class="s1">' } { '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">,</span> <span class="n">shapes</span><span class="p">)))</span> <span class="o">+</span> <span class="s1">' } }'</span>
-            <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'set triangles(</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">) '</span> <span class="o">+</span> <span class="n">tri</span><span class="p">)</span>
-
-        <span class="n">trinorms</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
-        <span class="n">vmd_1</span> <span class="o">=</span> <span class="n">vmd_script_array</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">no_water_color</span><span class="o">=</span><span class="n">no_water_color</span><span class="p">,</span>
-                                        <span class="n">one_water_color</span><span class="o">=</span><span class="n">one_water_color</span><span class="p">,</span>
-                                        <span class="n">double_water_color</span><span class="o">=</span><span class="n">double_water_color</span><span class="p">)</span>
-        <span class="n">vmd_text</span> <span class="o">=</span> <span class="n">vmd_1</span> <span class="o">+</span> <span class="n">trinorms</span> <span class="o">+</span> <span class="n">vmd_script_function</span>
-
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vmd_text</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">filename</span></div>
-
+        <span class="k">return</span> <span class="s1">'{ { '</span> <span class="o">+</span> <span class="s1">' } { '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">,</span> <span class="n">shapes</span><span class="p">))</span> <span class="o">+</span> <span class="s1">' } }'</span>
 
 <div class="viewcode-block" id="HoleAnalysis.min_radius">
 <a class="viewcode-back" href="../../../api.html#mdahole2.analysis.hole.HoleAnalysis.min_radius">[docs]</a>
@@ -1684,7 +1765,7 @@
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        0.6.0+1.ge22f199
+        0.6.0+2.g1c3e911
       <span class="fa fa-caret-down"></span>
     </span>
 

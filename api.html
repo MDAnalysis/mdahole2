@@ -22,7 +22,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API Documentation &mdash; mdahole2 0.6.0+1.ge22f199 documentation</title>
+  <title>API Documentation &mdash; mdahole2 0.6.0+2.g1c3e911 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/site.css" />
 
@@ -30,7 +30,7 @@
     <link rel="shortcut icon" href="_static/mdanalysis-logo.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=b017b81f"></script>
+      <script src="_static/documentation_options.js?v=efafc44b"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -39,7 +39,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="References" href="references.html" />
-    <link rel="prev" title="Usage" href="usage.html" /> 
+    <link rel="prev" title="Using HOLE with VMD" href="vmd.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -87,6 +87,7 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vmd.html">Using HOLE with VMD</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">API Documentation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#hole-analysis-mdahole2-analysis">HOLE analysis — <code class="xref py py-mod docutils literal notranslate"><span class="pre">mdahole2.analysis</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#module-mdahole2.analysis.hole">Module</a><ul>
@@ -318,7 +319,7 @@ second.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mdahole2.analysis.hole.HoleAnalysis.create_vmd_surface">
-<span class="sig-name descname"><span class="pre">create_vmd_surface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hole.vmd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dot_density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_water_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">one_water_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'green'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">double_water_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mdahole2/analysis/hole.html#HoleAnalysis.create_vmd_surface"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mdahole2.analysis.hole.HoleAnalysis.create_vmd_surface" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">create_vmd_surface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hole.vmd'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dot_density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_water_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">one_water_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'green'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">double_water_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">per_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mdahole2/analysis/hole.html#HoleAnalysis.create_vmd_surface"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mdahole2.analysis.hole.HoleAnalysis.create_vmd_surface" title="Link to this definition"></a></dt>
 <dd><p>Process HOLE output to create a smooth pore surface suitable for VMD.</p>
 <p>Takes the <code class="docutils literal notranslate"><span class="pre">sphpdb</span></code> file for each frame and feeds it to <a class="reference external" href="http://www.holeprogram.org/doc/old/hole_d04.html#sph_process">sph_process</a> and
 <a class="reference external" href="http://www.holeprogram.org/doc/old/hole_d04.html#sos_triangle">sos_triangle</a> as
@@ -328,6 +329,9 @@ described under <a class="reference external" href="http://www.holeprogram.org/d
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="n">hole</span><span class="o">.</span><span class="n">vmd</span>
 </pre></div>
 </div>
+<p>Surface 0 belongs to the first analysed frame, so load the same
+frames in VMD that were analysed (e.g. for <code class="docutils literal notranslate"><span class="pre">run(start=10)</span></code> start
+loading the trajectory at frame 10).</p>
 <p>The level of detail is determined by <code class="docutils literal notranslate"><span class="pre">dot_density</span></code>. The surface
 will be colored by <code class="docutils literal notranslate"><span class="pre">no_water_color</span></code>, <code class="docutils literal notranslate"><span class="pre">one_water_color</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">double_water_color</span></code>. You can change these in the
@@ -351,6 +355,16 @@ water molecule.</p></li>
 <li><p><strong>one_water_color</strong> (<em>str, optional</em>) – Color of the surface where the pore can fit one water molecule.</p></li>
 <li><p><strong>double_water_color</strong> (<em>str, optional</em>) – Color of the surface where the radius is at least double the
 minimum radius for one water molecule.</p></li>
+<li><p><strong>step</strong> (<em>int, optional</em>) – only make a surface for every <code class="docutils literal notranslate"><span class="pre">step</span></code>-th analysed frame, to keep
+the file small for long trajectories. In VMD, frames without a
+surface show no surface. Default: 1 (all frames)</p></li>
+<li><p><strong>per_frame</strong> (<em>bool, optional</em>) – write the surface of each frame to its own file, in a new folder
+next to <code class="docutils literal notranslate"><span class="pre">filename</span></code> named after the trajectory and the current
+date and time (e.g. <code class="docutils literal notranslate"><span class="pre">traj_20261207-153000_surfaces</span></code>).
+<code class="docutils literal notranslate"><span class="pre">filename</span></code> is then a small script that reads only the frame
+shown in VMD, so VMD needs much less memory for long
+trajectories. Keep the folder next to <code class="docutils literal notranslate"><span class="pre">filename</span></code>.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code> (all surfaces in <code class="docutils literal notranslate"><span class="pre">filename</span></code>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1065,7 +1079,7 @@ The data file can be written with the convenience function <code class="xref py 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="usage.html" class="btn btn-neutral float-left" title="Usage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="vmd.html" class="btn btn-neutral float-left" title="Using HOLE with VMD" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="references.html" class="btn btn-neutral float-right" title="References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -1099,7 +1113,7 @@ The data file can be written with the convenience function <code class="xref py 
      aria-label="versions">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"></span>
-        0.6.0+1.ge22f199
+        0.6.0+2.g1c3e911
       <span class="fa fa-caret-down"></span>
     </span>
 
